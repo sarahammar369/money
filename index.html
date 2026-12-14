@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Money Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-title" content="Money Library">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#120c07"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:linear-gradient(180deg,#f3dca4,#c9a35e);--g1:#e8cd8f;--ink:#2a1a0a;--txt:#f6e9cc;--line:#7a5c32;--card:rgba(38,25,14,.84);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#120c07;color:var(--txt);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#120c07;z-index:30}
+.bg{position:absolute;top:0;left:0;right:0;height:360px;z-index:-1;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);background:linear-gradient(rgba(16,10,5,.3),rgba(16,10,5,.4)),url(background.jpg) center top/auto 100% no-repeat}@media(min-width:700px){.bg{background-size:cover}}
+header{text-align:center;padding:44px 20px 40px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.logo{width:92px;height:92px;border-radius:50%;border:3px solid #e6c98a;object-fit:cover;box-shadow:0 6px 28px rgba(0,0,0,.5)}
+h1{margin:12px 0 8px;font-weight:600;font-size:clamp(21px,6vw,28px);letter-spacing:.15em;line-height:1.25;text-transform:uppercase}
+.rule{width:140px;height:2px;background:var(--g1);margin:0 auto 10px;opacity:.9}
+.sub{font-style:italic;font-size:18px;max-width:560px;margin:0 auto;color:#efdfbd}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(rgba(20,12,6,.5),rgba(20,12,6,.78));backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;gap:10px;overflow-x:auto;padding:12px 14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;font:600 16px "Cormorant Garamond",Georgia,serif;color:var(--txt);background:transparent;border:1.5px solid var(--line);border-radius:40px;padding:7px 15px;cursor:pointer;white-space:nowrap}
+nav button small{font-size:13px;opacity:.75;margin-left:6px}
+nav button.on{background:var(--gold);color:var(--ink);border-color:#e8cd8f;box-shadow:0 3px 14px rgba(201,163,94,.35)}
+main{max-width:720px;margin:0 auto;padding:18px 14px 90px}
+.hero{font-style:italic;font-weight:600;font-size:26px;line-height:1.15;margin:8px 4px 14px}
+details.card{background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:6px 20px 12px;margin:0 0 18px}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:21px;color:var(--g1);padding:10px 0 6px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▼";display:inline-block;font-size:15px;margin-right:10px;transition:transform .2s}
+details:not([open]) summary::before{transform:rotate(-90deg)}
+.q{border-left:5px solid #d1a85f;background:rgba(255,255,255,.07);border-radius:0 16px 16px 0;padding:12px 16px;margin:8px 0;font-style:italic;font-size:17px;line-height:1.5}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1.5px solid rgba(160,120,70,.45)}
+.row:last-child{border-bottom:0}
+.row label{flex:1;display:flex;align-items:center;gap:12px;cursor:pointer;font-size:17px;line-height:1.35}
+.row input{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border:2.5px solid #a87b43;border-radius:8px;background:rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer}
+.row input:checked{background:var(--gold);border-color:#e8cd8f}
+.row input:checked::after{content:"✓";color:var(--ink);font:700 18px sans-serif}
+.row input:checked+span{opacity:.6}
+.b{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:16px}
+.s{border:2.5px solid #a8854d;background:rgba(60,40,20,.6)}
+.p{background:var(--gold);color:var(--ink);font-size:13px;padding-left:2px}
+.go{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:600 17px "Cormorant Garamond",Georgia,serif;color:var(--txt);background:transparent;border:0;border-bottom:1.5px solid rgba(160,120,70,.45);padding:14px 0;cursor:pointer}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.rs{margin:6px 0 0;background:none;border:0;color:#cdb583;font:italic 18px "Cormorant Garamond",Georgia,serif;text-decoration:underline;cursor:pointer}
+.subs{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--nh,56px));z-index:19;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;margin:4px -14px 16px;padding:8px 14px;background:linear-gradient(rgba(20,12,6,.8),rgba(20,12,6,.7));backdrop-filter:blur(10px)}.subs::-webkit-scrollbar{display:none}.subs button{flex:none;white-space:nowrap}.subs button{font:600 15px "Cormorant Garamond",Georgia,serif;color:var(--txt);background:rgba(30,19,10,.7);border:1.5px solid var(--line);border-radius:30px;padding:6px 14px;cursor:pointer;text-align:left}.subs button.on{background:var(--gold);color:var(--ink);border-color:#e8cd8f}.pc{flex:none;background:var(--gold);color:var(--ink);font:700 15px "Cormorant Garamond",Georgia,serif;padding:3px 11px;border-radius:20px;min-width:52px;text-align:center}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}.frm .w{grid-column:1/-1}.fl{display:block;font-size:14px;color:#cdb583}.fl input,.fl select{display:block;width:100%;margin-top:3px;font:17px "Cormorant Garamond",Georgia,serif;color:var(--txt);background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}.msg{font-size:15px;color:#e8cd8f}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.tile{background:rgba(255,255,255,.07);border-radius:14px;padding:10px 14px}.tile small{display:block;font-size:14px;color:#cdb583}.tile b{font-size:19px;color:var(--g1)}
+.it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1.5px solid rgba(160,120,70,.45)}.it>div:first-child{flex:1;min-width:0}.am{font-weight:700;text-align:right}.am small{font-weight:500;opacity:.7}.r2{font-size:15px;color:#cdb583}.hot{color:#f3dca4;font-weight:700}.x{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #a8854d;background:rgba(60,40,20,.6);color:var(--txt);cursor:pointer}
+.cb{margin:8px 0}.it2{display:flex;justify-content:space-between;gap:10px;font-size:17px}.tile b.neg{color:#f0a89a}
+.ar{font-size:18px;color:#f3dca4;font-style:normal;margin-top:2px}.qo{display:block;padding:6px 0 6px 4px}.qo.ok{color:#f3dca4;font-weight:700}.qo.bad{color:#f0a89a;text-decoration:line-through}a.go{text-decoration:none}
+.exs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.exs button{font:600 15px "Cormorant Garamond",Georgia,serif;color:var(--txt);background:rgba(30,19,10,.7);border:1.5px solid var(--line);border-radius:30px;padding:5px 13px;cursor:pointer}
+.srch{margin:0 0 14px}.srch input{width:100%;font:17px "Cormorant Garamond",Georgia,serif;color:var(--txt);background:rgba(0,0,0,.4);border:1.5px solid var(--line);border-radius:30px;padding:10px 18px}#hr{margin-top:6px}
+.r{display:block;color:#e8cd8f;font-style:italic;margin-top:4px;font-size:16px}.cp{display:block;margin:12px 0 4px;font:600 16px "Cormorant Garamond",Georgia,serif;color:var(--ink);background:var(--gold);border:0;border-radius:30px;padding:10px 20px;cursor:pointer}.home{display:none;position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;font:600 16px "Cormorant Garamond",Georgia,serif;color:var(--ink);background:var(--gold);border:1.5px solid #e8cd8f;border-radius:50%;width:40px;height:40px;padding:0;place-items:center;box-shadow:0 3px 12px rgba(0,0,0,.5);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f3dca4;outline-offset:2px}
+</style></head>
+<body><div class="bg"></div>
+<header><img class="logo" src="icon-512.png" alt="">
+<h1>Money Library</h1><div class="rule"></div>
+<p class="sub">Part 3: Financial Literacy &amp; Wealth Building. Manage, grow, and protect what you earn.</p></header>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="main"></main>
+<button id="home" class="home" aria-label="Back to overview"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2a1a0a" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg></button>
+<script>
+const H=x=>typeof x=='string'&&x[0]=='#';
+const PR=s=>s.trim().split('\n').map(l=>l.split('|'));
+const LS=s=>s.trim().split('\n');
+const AR=s=>s.trim().split('\n').map(l=>{const p=l.split('|');return[p[0],p[1],'=',p[2]]});
+const T=[
+{k:'start',e:'🏠',l:'Home',h:'Financial confidence gives you choices and freedom.',g:[
+{t:'Overview',q:['Excellent. This is one of the most transformative areas because financial confidence gives you choices and freedom.','Part 3: Financial Literacy & Wealth Building','Your future self doesn’t necessarily earn the most money—she knows how to manage, grow, and protect what she earns.','Think of money as a skill, not a personality trait.'],prog:1},
+{t:'The 15 levels',go:1}]},
+{k:'mindset',e:'💰',l:'1 · Mindset',h:'Level 1: Money Mindset',g:[
+{t:'Learn how money works psychologically',n:'Search topics:',i:['Scarcity vs. abundance mindset','Delayed gratification','Opportunity cost','Lifestyle inflation','Good debt vs. bad debt','Assets vs. liabilities','Compound growth','Financial independence','Net worth vs. income','Money habits','Emotional spending','Consumerism vs. intentional spending']},
+{t:'Ask yourself',i:['Why do people stay broke even with high incomes?','Why do some people become wealthy on average salaries?']}]},
+{k:'beliefs',e:'🧠',l:'30 Beliefs',h:'30 Money-Limiting Beliefs to Change Into Wealth-Building Beliefs',g:[
+{t:'Introduction',q:['Your beliefs about money can influence how you earn, spend, save, negotiate, invest and approach opportunities.','The goal isn’t to replace every negative thought with unrealistic positivity. It’s to develop healthy, realistic and empowering financial beliefs.','Here are 30 common limiting money beliefs and the more constructive beliefs to practice instead.']},
+{t:'1. Beliefs about money and wealth',n:'Limiting belief → Empowering replacement',i:[['1. Money is the root of all evil.','Money is a tool; how I earn and use it matters.'],['2. Rich people are greedy.','People can build wealth ethically and use it responsibly.'],['3. I don’t deserve to be wealthy.','I am allowed to pursue financial security and success.'],['4. Money is always difficult to obtain.','I can develop skills and find legitimate ways to earn.'],['5. Wealth is only for lucky people.','Preparation, skills, decisions and circumstances all influence financial outcomes.'],['6. I will always struggle financially.','My financial circumstances can change as I learn and improve.']]},
+{t:'2. Beliefs about earning money',n:'Limiting belief → Empowering replacement',i:[['7. I can only earn money through a traditional job.','There are multiple legitimate ways to generate income.'],['8. I need money to make money.','Some opportunities require capital, but I can start by building skills and offering services.'],['9. I am not talented enough to earn more.','I can develop valuable, marketable skills.'],['10. Asking for higher compensation is greedy.','Fair compensation reflects the value of my work.'],['11. I should accept any salary or payment.','I can evaluate opportunities and negotiate respectfully.'],['12. Making money requires sacrificing my entire life.','I can pursue income while maintaining healthy boundaries.']]},
+{t:'3. Beliefs about saving and spending',n:'Limiting belief → Empowering replacement',i:[['13. I deserve to buy whatever I want.','I can enjoy money while making thoughtful spending decisions.'],['14. Saving small amounts is pointless.','Consistent savings can build meaningful financial reserves.'],['15. I will start saving when I earn more.','I can develop saving habits at my current income level.'],['16. Discounts always mean good purchases.','A discount only matters if the purchase is useful and affordable.'],['17. Expensive things mean better quality.','I evaluate quality, durability and value rather than price alone.'],['18. I need to spend money to enjoy life.','I can enjoy meaningful experiences without unnecessary spending.']]},
+{t:'4. Beliefs about investing and growing wealth',n:'Limiting belief → Empowering replacement',i:[['19. Investing is only for rich people.','I can learn about investing before I have substantial capital.'],['20. Investing is basically gambling.','Investing involves risk, but informed decisions and diversification can help manage it.'],['21. I need to become rich quickly.','Sustainable wealth building usually requires patience and consistency.'],['22. I should follow what everyone else is investing in.','I should understand an investment before committing money.'],['23. I cannot recover from financial mistakes.','I can learn from mistakes and improve my future decisions.'],['24. Keeping all my money in one place is safest.','I should understand liquidity, institutional risk and appropriate diversification.']]},
+{t:'5. Beliefs about financial independence and success',n:'Limiting belief → Empowering replacement',i:[['25. I am bad with money.','Financial management is a skill I can learn.'],['26. I am too young to think about wealth.','Starting financial education early gives me more time to develop good habits.'],['27. Other people’s success means I am falling behind.','Everyone has a different financial journey and starting point.'],['28. I need someone else to manage my money.','I can learn to understand and oversee my own finances.'],['29. Talking about money is embarrassing.','I can discuss money respectfully and learn from reliable sources.'],['30. Financial freedom is impossible for me.','I can work toward greater financial independence through realistic goals and consistent decisions.']]},
+{t:'6. Daily money-belief transformation exercise',q:['Use this exercise whenever you notice yourself thinking negatively about money.','Change your money mindset'],i:[['1. Identify your limiting belief','I cannot afford to become wealthy.','✎'],['2. Write a healthier replacement','I can gradually build financial security by developing valuable skills and managing money wisely.','✎'],['3. Choose an action that supports it','Learn one new financial skill today.','✎']],copy:1},
+{t:'7. Five beliefs I would prioritize',q:['If you only start with five, make them these:'],i:[['I must be rich before I can manage money.','I can learn to manage money at every income level.'],['Money comes and goes.','I can intentionally direct, protect and grow my financial resources.'],['I cannot earn more.','I can increase my earning potential through skills and opportunities.'],['I deserve immediate rewards.','I can enjoy today while protecting my future.'],['Wealth happens overnight.','Wealth can be built through consistent decisions over time.']],a:['Remember: The objective is not to convince yourself that you are already wealthy. It is to stop treating financial limitations as permanent truths and start developing beliefs that support intelligent financial behavior.']}]},
+{k:'wealthy',e:'💯',l:'100 Beliefs',h:'100 Healthy Money Beliefs and Concepts to Build a Wealthy Mindset',g:[
+{t:'Introduction',q:['A healthy relationship with money starts with understanding that money is neither evil nor the solution to every problem. It is a resource, a responsibility, a tool for creating choices, and something you can learn to manage.','Many of us grow up absorbing beliefs from family, society, culture, and our surroundings without questioning whether they are actually true.','The goal is to replace limiting beliefs with financially healthy, realistic, empowering beliefs.','Organized into 15 categories so you can use them as material for your financial wealth course.']},
+{t:'1. Your relationship with money',sq:' mindset',i:LS(`Money is a tool, not a measure of my worth.
+Having money doesn’t make someone a better human being.
+Being wealthy and being a good person are not mutually exclusive.
+Money is not inherently good or evil; how people use it matters.
+I am allowed to want financial abundance without feeling guilty.
+I can enjoy money without becoming obsessed with it.
+Financial success is a skill that can be learned.
+I don’t need to apologize for wanting a comfortable life.
+My financial situation today does not determine my financial future.
+I can respect money without being controlled by it.`)},
+{t:'2. Earning money and creating wealth',sq:' mindset',i:LS(`Money can be earned through providing value, solving problems and meeting people’s needs.
+I don’t have to work harder forever; I can learn to work smarter.
+My income is not limited to one source.
+I can develop valuable skills that increase my earning potential.
+I deserve fair compensation for the value I provide.
+Making money is not necessarily difficult, but it requires knowledge, effort and strategy.
+I can create opportunities instead of waiting for them.
+There are many legitimate ways to build wealth.
+My earning potential can grow as my skills grow.
+I can start small and build something substantial over time.`)},
+{t:'3. Saving money',sq:' mindset',i:LS(`Saving money is an act of protecting my future.
+I don’t need to spend money just because I have it.
+Small savings can create significant financial security over time.
+Saving is not about depriving myself; it’s about giving myself options.
+I should pay myself first, not only save whatever remains.
+Having savings gives me more independence.
+I can enjoy my present while preparing for my future.
+Every financial decision should consider future consequences.
+Emergency savings are a necessity, not wasted money.
+Financial security is more valuable than temporary social approval.`)},
+{t:'4. Spending and consumption',sq:' mindset',i:LS(`Spending money is a decision, not an emotional obligation.
+I can afford something without needing to buy it.
+Expensive doesn’t automatically mean better quality.
+Cheap doesn’t always mean economical.
+I should distinguish between needs, wants and impulses.
+I don’t need to keep up with other people’s lifestyles.
+I can enjoy beautiful things without buying everything I admire.
+I should spend according to my priorities, not other people’s expectations.
+A purchase should improve my life, not simply impress others.
+Being financially responsible doesn’t mean never enjoying myself.`)},
+{t:'5. Wealth and lifestyle',sq:' mindset',i:LS(`Wealth is more than expensive possessions.
+Financial freedom means having choices.
+A wealthy lifestyle is not necessarily a flashy lifestyle.
+Real wealth includes assets, savings, financial knowledge and security.
+Looking rich and being wealthy are two different things.
+I don’t need to demonstrate my financial success to anyone.
+Living below my means can help me build wealth.
+I can appreciate luxury without making it my financial priority.
+My financial goals should reflect my own values.
+Wealth should improve my quality of life, not consume it.`)},
+{t:'6. Debt, credit cards and loans',sq:' mindset',i:LS(`Debt is a financial responsibility, not free money.
+A credit card is a payment tool, not additional income.
+Borrowing money should involve a clear repayment plan.
+I should understand interest, fees and penalties before signing anything.
+Not every loan is necessarily bad, but every loan deserves careful evaluation.
+I don’t need to borrow money to maintain a lifestyle I cannot afford.
+My ability to repay matters more than my ability to borrow.
+Financial commitments should be based on realistic calculations, not optimism.`)},
+{t:'7. Investing and growing money',sq:' mindset',i:LS(`Saving and investing serve different purposes.
+Money can grow through productive assets.
+Investing requires knowledge, patience and risk management.
+There is no guaranteed high return without risk.
+I should understand an investment before putting money into it.
+Diversification can reduce concentration risk.
+Long-term thinking is important when building wealth.
+I should never invest money simply because someone promises quick profits.
+Compounding rewards consistency and time.
+Protecting my capital matters as much as growing it.`)},
+{t:'8. Financial independence',sq:' mindset',i:LS(`I am responsible for learning how to manage my own money.
+Financial independence gives me more control over my decisions.
+I should not depend entirely on another person for my financial security.
+I can learn about banking, taxes, insurance and financial contracts.
+I should understand where my money goes.
+Financial literacy is an essential life skill.
+I can make informed financial decisions without being an expert in everything.
+I should build financial systems instead of relying entirely on motivation.`)},
+{t:'9. Money, family and society',sq:' mindset',i:LS(`I can respect my family’s financial beliefs without adopting all of them.
+Being financially successful doesn’t mean abandoning my family or values.
+I don’t have to disclose my income, savings or financial plans to everyone.
+I can say no to financial requests without feeling guilty.
+Lending money should be a conscious decision, not a way to prove love.
+I should not sacrifice my financial stability to impress relatives or friends.
+Other people’s financial decisions are not my responsibility.
+I can learn from wealthy people without idealizing them.`)},
+{t:'10. Money and emotions',sq:' mindset',i:LS(`I don’t need to spend money to feel better emotionally.
+I can experience financial anxiety without making impulsive decisions.
+Making a financial mistake doesn’t make me a failure.
+I can learn from financial setbacks instead of defining myself by them.
+I should avoid making major financial decisions under pressure.
+I can be patient with my financial progress.`)},
+{t:'11. Money and time',sq:' mindset',i:LS(`Time is an important resource in wealth building.
+My financial future is influenced by the decisions I make consistently.
+I don’t need to become wealthy overnight.
+Starting early gives compounding more time to work.
+Consistency is often more useful than occasional extreme efforts.`)},
+{t:'12. Money and personal development',sq:' mindset',i:LS(`Increasing my financial knowledge is an investment in myself.
+Learning sales, negotiation and communication can improve my earning potential.
+My skills, reputation and professional network can become valuable economic assets.
+I should continuously learn how the economy and financial systems work.
+I can become someone who manages money wisely, regardless of my starting point.`)},
+{t:'13. Societal beliefs vs. healthier alternatives',sq:' mindset',q:['These are examples of beliefs worth questioning. They aren’t necessarily universal beliefs, and some may come from particular family or cultural environments.'],n:'What society might teach → A healthier alternative',i:[['Money is the root of all evil.','Money is a tool; ethics determine how I use it.'],['Rich people are greedy.','Wealth and greed are separate things.'],['Money doesn’t buy happiness.','Money cannot guarantee happiness, but financial security can reduce certain stresses and expand choices.'],['I was born poor, so I’ll remain poor.','My starting point doesn’t determine my entire financial future.'],['Talking about money is shameful.','Financial education and transparent discussions can be healthy.'],['Saving money means being cheap.','Saving means planning for future priorities.'],['I deserve to treat myself whenever I’m sad.','I can care for myself without relying on shopping.'],['I should help everyone financially.','I can be generous while maintaining boundaries.'],['A stable job is the only way to earn money.','Employment is one of several legitimate income sources.'],['If I earn more, I should spend more.','Increasing income can also increase savings and investments.'],['Luxury proves success.','Financial stability and freedom are better indicators of financial health.'],['Investing is only for rich people.','Financial education can start before someone has substantial capital.'],['I need luck to become wealthy.','Preparation, skills, decisions and opportunities all matter.'],['I should never make financial mistakes.','I should learn to recognize, limit and recover from mistakes.'],['Money comes and goes, so enjoy it all.','I can enjoy today while protecting tomorrow.']]},
+{t:'14. Important financial concepts to adopt',sq:' explained',q:['These are not just affirmations. They are principles to understand and practice.'],i:[['1. Pay yourself first','Set aside a portion of your income for savings before discretionary spending.','='],['2. Understand compound growth','Returns can generate further returns over time. Compounding also works against you when debt accumulates interest.','='],['3. Lifestyle inflation','When income increases, avoid automatically increasing spending at the same rate.','='],['4. Emergency fund','Keep accessible money for unexpected expenses so you don’t have to rely on expensive borrowing.','='],['5. Diversification','Avoid depending on one investment, one customer, one income source or one financial institution.','='],['6. Financial protection','Protect your accounts, passwords, personal information and financial documents.','='],['7. Opportunity cost','Every financial decision means giving up another possible use of that money.','=']]},
+{t:'15. Daily money affirmations',sq:' affirmation',q:['Use these as reminders, not as substitutes for financial action.'],i:LS(`I am capable of learning how to manage money.
+I make thoughtful financial decisions.
+I respect the money I earn.
+I am building financial security step by step.
+I can earn, save, spend and invest responsibly.
+I don’t compare my financial journey with others.
+I am comfortable setting financial boundaries.
+I recognize opportunities to develop valuable skills.
+I choose long-term financial health over temporary approval.
+I am building a life where money gives me more choices.`)},
+{t:'How to turn these beliefs into behavior',q:['The most important part is not memorizing 100 sentences. It’s learning to act according to them.','Try this exercise: Money mindset reflection','Choose the answer that honestly describes your current thinking, not the answer you think is ideal.'],mind:1},
+{t:'My main recommendation',sq:' mindset',q:['Build your financial mindset around three principles:'],i:[['Earn with value','Develop skills and solve problems that people are willing to pay for.','='],['Manage with wisdom','Budget, save, protect and make informed decisions.','='],['Build with patience','Grow assets, understand risk and think long-term.','=']],a:['A healthy money mindset isn’t believing that money will magically come to you. It’s believing that you can understand it, earn it, manage it, protect it and use it responsibly.']}]},
+{k:'personal',e:'📊',l:'2 · Personal finance',h:'Level 2: Personal Finance',g:[
+{t:'Learn to manage your everyday money',q:['Level 2: Personal Finance — Learn to manage your everyday money.']},
+{t:'Budgeting',n:'Understand different approaches such as:',i:['50/30/20 budget','Zero-based budgeting','Pay-yourself-first','Envelope budgeting'],a:['You don’t have to use one forever—learn what fits your life.']},
+{t:'Expenses',n:'Know the difference between:',i:['Fixed expenses','Variable expenses','Essential expenses','Lifestyle expenses']},
+{t:'Saving',n:'Learn about:',i:['Emergency funds','Short-term savings','Long-term savings','Sinking funds (saving gradually for planned expenses like travel or electronics)']},
+{t:'Banking',n:'Understand:',i:['Checking/current accounts','Savings accounts','Debit cards','Credit cards','Bank transfers','Online banking','Interest','Fees']}]},
+{k:'credit',e:'💳',l:'3 · Credit',h:'Level 3: Credit',g:[
+{t:'Credit',n:'Even if you don’t use credit today, understand:',i:['Credit scores (where applicable)','Credit reports','Loans','Interest rates','Minimum payments','Late fees','How debt can grow']}]},
+{k:'invest',e:'📈',l:'4 · Investing',h:'Level 4: Investing',g:[
+{t:'Investing principles',q:['You don’t need to become a stock analyst.','Understand the principles.'],n:'Learn:'},
+{t:'Why Invest?',i:['Money loses purchasing power over time because of inflation.','Investing aims to grow wealth over the long term, though returns are never guaranteed.']},
+{t:'Risk vs. Return',i:['Higher potential returns usually come with higher risk.','Understand diversification and why “don’t put all your eggs in one basket” applies to investing.']},
+{t:'Investment Types',n:'Learn the basics of:',i:['Cash savings','Bonds','Stocks','Index funds','Exchange-traded funds (ETFs)','Mutual funds','Real estate','Precious metals (such as gold)','Business ownership'],a:['You don’t need to invest in all of them—just know what they are.']},
+{t:'Core Concepts',n:'Learn:',i:['Diversification','Dollar-cost averaging','Long-term investing','Volatility','Liquidity','Dividends','Capital gains','Inflation']}]},
+{k:'income',e:'💵',l:'5 · Income',h:'Level 5: Income',g:[
+{t:'Where money comes from',q:['Your future self understands where money comes from.']},
+{t:'Know the difference between',i:['Active income','Passive income','Portfolio income']},
+{t:'Understand different ways people earn',i:['Salary','Freelancing','Consulting','Businesses','Royalties','Investments','Rental income']}]},
+{k:'career',e:'💼',l:'6 · Career money',h:'Level 6: Career Money',g:[
+{t:'Career money',n:'Learn:',i:['How to negotiate a salary','How to ask for a raise','How to price freelance work','How to calculate an hourly rate','How to invoice clients','How to read a contract before signing','How to build a professional reputation']}]},
+{k:'business',e:'🏢',l:'7 · Business',h:'Level 7: Business Basics',g:[
+{t:'Business basics',q:['Even if you never start a company, this knowledge helps.'],n:'Learn:',i:['Revenue','Profit','Expenses','Gross profit','Net profit','Cash flow','Business models','Pricing','Customer lifetime value','Marketing costs','Return on investment (ROI)','Break-even point']}]},
+{k:'acct',e:'📚',l:'8 · Accounting',h:'Level 8: Basic Accounting',g:[
+{t:'Basic accounting',q:['You don’t need to become an accountant.'],n:'Understand:',i:['Income statement','Balance sheet','Cash flow statement','Assets','Liabilities','Equity','Depreciation (at a basic level)','Record keeping']}]},
+{k:'tax',e:'🧮',l:'9 · Taxes',h:'Level 9: Taxes',g:[
+{t:'Taxes',q:['Learn the basics in your country.'],n:'Understand:',i:['Why taxes exist','Income tax','Sales tax/VAT','Tax deadlines','Keeping receipts and records']}]},
+{k:'ins',e:'🛡',l:'10 · Insurance',h:'Level 10: Insurance',g:[
+{t:'Insurance',q:['Understand what insurance is designed to do.'],n:'Learn about:',i:['Health insurance','Car insurance','Home or renter’s insurance','Life insurance','Travel insurance','Deductibles','Coverage limits']}]},
+{k:'digital',e:'📱',l:'11 · Digital',h:'Level 11: Digital Finance',g:[
+{t:'Digital finance',q:['Become comfortable with modern financial tools.'],n:'Learn:',i:['Online banking','Digital wallets','Budgeting apps','Investment platforms','Online payment systems','Recognizing common financial scams','Protecting passwords and accounts']}]},
+{k:'consumer',e:'🛍',l:'12 · Consumer',h:'Level 12: Consumer Skills',g:[
+{t:'Consumer skills',q:['A financially wise person knows how to buy well.'],n:'Learn:',i:['Comparing prices','Reading reviews critically','Calculating cost per use','Understanding warranties','Recognizing marketing tactics','Knowing when to buy quality versus when a budget option is enough']}]},
+{k:'protect',e:'🔒',l:'13 · Protection',h:'Level 13: Wealth Protection',g:[
+{t:'Wealth protection',q:['Growing wealth is only half the picture.'],n:'Learn about:',i:['Emergency funds','Fraud prevention','Identity protection','Diversification','Estate planning basics (such as wills and beneficiaries)','Keeping important financial documents organized']}]},
+{k:'psych',e:'📖',l:'14 · Psychology',h:'Level 14: Money Psychology',g:[
+{t:'Money psychology',n:'Study behaviors like:',i:['Why people overspend','The influence of social comparison','Impulse buying','Decision fatigue','Emotional spending','Building habits that support long-term goals']}]},
+{k:'habits',e:'🌙',l:'15 · Habits',h:'Level 15: Financial Habits of Your Future Self',g:[
+{t:'She doesn’t',i:['Buy things to impress others.','Ignore bills.','Spend first and save what’s left.']},
+{t:'She does',i:['Save consistently.','Track important expenses.','Read contracts before signing.','Compare options before major purchases.','Continue learning about money.','Invest with a long-term perspective.','Live below her means while still enjoying life.']}]},
+{k:'creator',e:'🎯',l:'Creator finance',h:'A tip especially relevant to your goals',g:[
+{t:'Creator & Freelancer Finance',q:['From what you’ve shared over many conversations, you’re interested in building a career in digital marketing while becoming financially independent. Alongside general financial education, consider adding a folder called “Creator & Freelancer Finance.” Include topics like:'],i:['Pricing services','Building recurring income','Creating proposals','Managing client payments','Tracking business expenses','Setting aside money for taxes (if applicable)','Building an emergency fund as a freelancer'],a:['These skills are practical and directly support the kind of career you’re working toward.']}]},
+{k:'docs',e:'📄',l:'Documents',h:'Documents I Need to Have',g:[
+{t:'Identity & civil',sq:' document',n:'Keep originals safe and digital copies organized.',i:['National ID','Passport','Birth certificate','Marriage or other civil documents (if applicable)','Driver’s license (if you drive)','Proof of address (utility bill or rental contract)']},
+{t:'Banking & money',sq:' document',i:['Bank account details and statements','Savings and emergency fund records','Loan or credit agreements','Investment account statements','Records of debts you owe or are owed']},
+{t:'Work & income',sq:' document',i:['Employment contract','Payslips','Freelance contracts and invoices','Tax registration documents (where applicable)','Tax returns and receipts','CV, certificates and diplomas']},
+{t:'Protection & property',sq:' document',i:['Insurance policies','Will and beneficiary details','Warranties and purchase receipts','Rental, property or car ownership documents','Important medical documents']},
+{t:'Keeping them organized',sq:' tips',i:['Scan every document and store it in a secure, password-protected folder','Keep originals together in one safe place','Back up digital copies in two places','Set a yearly reminder to review and update everything']}]},
+{k:'terms',e:'🔤',l:'Money terms',h:'Money Terms & Language',g:[
+{t:'Basics',sq:' meaning',i:[['Income','Money you receive, such as salary or payments for work.','='],['Expenses','Money you spend.','='],['Net worth','Everything you own minus everything you owe.','='],['Asset','Something that has value or produces value for you.','='],['Liability','Something you owe, such as a loan.','='],['Cash flow','Money moving in and out over a period of time.','='],['Budget','A plan for how you will use your money.','='],['Interest','The cost of borrowing money, or the reward for saving or lending it.','='],['Inflation','A general rise in prices that lowers what your money can buy.','='],['Exchange rate','The price of one currency in another currency.','=']]},
+{t:'Banking & credit',sq:' meaning',i:[['Principal','The original amount borrowed or invested.','='],['APR','Yearly cost of a loan, including interest and some fees.','='],['Credit score','A number showing how reliably you repay debt (where used).','='],['Collateral','An asset pledged to secure a loan.','='],['Overdraft','Spending more than your account balance, usually with fees.','='],['Minimum payment','The smallest amount you must pay to avoid penalties.','='],['Default','Failing to repay a loan as agreed.','=']]},
+{t:'Investing',sq:' meaning',i:[['Stock','A small ownership share in a company.','='],['Bond','A loan you give to a government or company in return for interest.','='],['ETF','A fund that holds many investments and trades like a stock.','='],['Index fund','A fund that follows a market index.','='],['Mutual fund','A pooled fund managed by professionals.','='],['Dividend','A share of company profit paid to shareholders.','='],['Capital gain','Profit made when you sell an investment for more than you paid.','='],['Portfolio','All your investments together.','='],['Diversification','Spreading money across different investments to reduce risk.','='],['Liquidity','How quickly something can be turned into cash.','='],['Volatility','How much a price moves up and down.','='],['Bull / bear market','A rising market / a falling market.','=']]},
+{t:'Business & work',sq:' meaning',i:[['Revenue','Total money coming in from sales.','='],['Gross profit','Revenue minus the direct cost of what you sold.','='],['Net profit','What remains after all expenses.','='],['Margin','Profit as a percentage of revenue.','='],['ROI','Return on investment: gain compared with what you put in.','='],['Break-even point','The point where income equals costs.','='],['Overhead','Ongoing business costs not tied to one product.','='],['Invoice','A bill you send a client for work done.','=']]},
+{t:'Real estate: property & ownership',sq:' real estate meaning',i:[['Real estate','Land and anything permanently built on it.','='],['Property title','Legal proof that you own a property.','='],['Title deed','The document that records ownership.','='],['Freehold','Full ownership of the property and usually the land.','='],['Leasehold','The right to use a property for a fixed period without owning it permanently.','='],['Plot / land','An area of land, built on or not.','='],['Residential','Property for living in.','='],['Commercial','Property for business, such as shops and offices.','='],['Industrial','Property for factories and warehouses.','='],['Mixed-use','A property combining living and commercial spaces.','='],['Off-plan','Buying a unit before it is built, from plans.','='],['Primary market','Buying a new unit directly from the developer.','='],['Secondary market (resale)','Buying a property from a previous owner.','='],['Apartment','A unit within a larger building.','='],['Villa','A standalone house with its own land.','='],['Townhouse','A multi-floor home sharing walls with neighbors.','='],['Duplex','A unit spread over two floors.','='],['Penthouse','A unit on the top floor.','='],['Studio','A one-room unit combining living and sleeping space.','='],['Compound','A gated community with shared services.','=']]},
+{t:'Real estate: buying & financing',sq:' real estate meaning',i:[['Down payment','The upfront part of the price you pay yourself.','='],['Reservation deposit','A payment to hold a unit before signing the contract.','='],['Installment plan','Paying the price in scheduled parts over time.','='],['Mortgage','A loan to buy property, secured by that property.','='],['Pre-approval','A lender’s estimate of how much you can borrow.','='],['Fixed rate','An interest rate that stays the same.','='],['Variable rate','An interest rate that can change over time.','='],['Loan-to-value (LTV)','The loan amount compared with the property’s value.','='],['Amortization','Repaying a loan gradually through regular payments.','='],['Equity','The part of the property you own: value minus what you owe.','='],['Appraisal / valuation','A professional estimate of a property’s value.','='],['Due diligence','Checking the property, seller and documents before buying.','='],['Contract of sale','The agreement that sets the terms of the purchase.','='],['Closing costs','Fees paid when completing a purchase.','='],['Escrow','Money held by a neutral party until conditions are met.','='],['Foreclosure','When a lender takes a property after missed loan payments.','='],['Appreciation','A rise in property value over time.','='],['Depreciation','A fall in value from age, wear or the market.','=']]},
+{t:'Real estate: renting & leasing',sq:' real estate meaning',i:[['Landlord','The owner who rents out a property.','='],['Tenant','The person who rents a property.','='],['Lease','A contract that sets the rental terms.','='],['Lease term','The length of the rental agreement.','='],['Security deposit','Money held to cover damage or unpaid rent.','='],['Rent increase clause','The contract rule for raising rent.','='],['Renewal','Extending a lease for another period.','='],['Subletting','Renting the property you rent to someone else.','='],['Eviction','Legal removal of a tenant.','='],['Furnished / unfurnished','Rented with or without furniture.','='],['Utilities','Services like electricity, water and gas.','='],['Service charge / maintenance fee','A fee for upkeep of shared areas and services.','=']]},
+{t:'Real estate: investing & value',sq:' real estate meaning',i:[['Rental yield','Yearly rent as a percentage of the property’s price.','='],['Net operating income (NOI)','Rental income minus operating costs, before loan payments.','='],['Cap rate','NOI divided by property value; a way to compare properties.','='],['Cash-on-cash return','Yearly cash profit compared with the cash you invested.','='],['Capital appreciation','Profit from the property rising in value.','='],['Occupancy rate','The share of time or units that are rented.','='],['Vacancy rate','The share of time or units that stand empty.','='],['Leverage','Using borrowed money to invest.','='],['Flipping','Buying, improving and quickly reselling a property.','='],['REIT','A company or fund that owns income-producing property; you buy shares.','='],['Fractional ownership','Owning a small share of a property.','='],['Comparable sales (comps)','Prices of similar nearby properties, used to estimate value.','='],['Market value','The price a property would likely sell for.','='],['Illiquid','Hard to turn into cash quickly, like most property.','='],['Property management','Running and maintaining a rental on the owner’s behalf.','='],['Broker / agent','A professional who connects buyers, sellers and tenants.','='],['Commission','The fee paid to a broker for a deal.','='],['Developer','A company that builds and sells property projects.','=']]},
+{t:'Real estate: construction & legal',sq:' real estate meaning',i:[['Zoning','Rules for how land in an area may be used.','='],['Building permit / license','Official permission to build or renovate.','='],['Master plan','The overall plan for a development.','='],['Built-up area (BUA)','The total constructed floor area.','='],['Net area','The usable area inside the unit.','='],['Land area','The size of the plot.','='],['Core & shell','Structure finished, interior not finished.','='],['Semi-finished','Partly finished, with the rest left to the owner.','='],['Fully finished','Ready to move in.','='],['Handover / delivery','When the developer gives you the unit.','='],['Snagging / inspection','Checking the unit for defects before accepting it.','='],['Easement','A right for others to use part of your property, such as a path.','='],['Lien / encumbrance','A legal claim or burden on a property.','='],['Power of attorney','Legal permission for someone to act for you.','='],['Ownership transfer / registration','Officially recording a new owner.','='],['Property tax','A tax charged on owning property (where applicable).','='],['Joint ownership','Two or more people owning the same property.','=']]},
+{t:'Taxes & protection',sq:' meaning',i:[['VAT / sales tax','A tax added to the price of goods and services.','='],['Tax deduction','An expense that can reduce the income you are taxed on (where allowed).','='],['Premium','The regular price you pay for insurance.','='],['Deductible','The amount you pay before insurance pays.','='],['Beneficiary','The person you name to receive money or assets.','=']]}]},
+{k:'yt',e:'▶️',l:'YouTube',h:'YouTube Channels',g:[
+{t:'Personal finance & investing',sq:' youtube channel',n:'Rules, banks and platforms differ by country, so check that advice fits where you live.',i:['The Plain Bagel','Ben Felix','Two Cents (PBS)','Humphrey Yang','Graham Stephan','Andrei Jikh']},
+{t:'Money mindset & behavior',sq:' youtube channel',i:['Ramit Sethi','The Financial Diet','Mark Tilbury']},
+{t:'Business, freelancing & growth',sq:' youtube channel',i:['Ali Abdaal','Alex Hormozi','Gary Vaynerchuk']},
+{t:'Learning the basics',sq:' youtube channel',i:['Khan Academy (Finance and capital markets)','CrashCourse (Economics and Personal Finance)','Investopedia']},
+{t:'In Arabic',sq:'',n:'Tap ▶ to search YouTube for each topic in Arabic.',i:['الثقافة المالية للمبتدئين','كيف أبدأ الاستثمار','الميزانية الشخصية','التخطيط المالي']}]},
+{k:'budget',e:'🧾',l:'Budgeting',h:'Budgeting, Management & Expenses',g:[
+{t:'Set up your budget',sq:' budgeting',q:['Quick guide for 50/30/20: 50% needs, 30% wants, 20% savings and debt repayment. Adjust it to fit your life.'],i:['Calculate your monthly income after tax','List fixed expenses','List variable expenses','Separate essential from lifestyle expenses','Choose a method: 50/30/20, zero-based, pay-yourself-first or envelope','Automate saving on payday']},
+{t:'Track your expenses',sq:' budgeting',i:['Track every expense for 30 days','Sort expenses into categories','Do a 10-minute weekly review','Compare budget vs actual each month','Check for forgotten subscriptions','Use a 24-hour rule before impulse purchases']},
+{t:'Manage and grow',sq:' budgeting',i:['Build an emergency fund (aim for 3–6 months of essential expenses)','Open sinking funds for planned costs like travel or electronics','Choose a debt plan: highest interest first, or smallest balance first','Check your net worth every quarter','Review your goals once a year']}]},
+{k:'ideas',e:'💡',l:'Projects',h:'Project Ideas',g:[
+{t:'Digital marketing & freelance',sq:' how to start',i:['Social media management for small businesses','Content creation channel or page','Run ads for local businesses','SEO blog or niche website','Email marketing service','Digital products: templates, ebooks, guides','Arabic–English translation or copywriting']},
+{t:'Money tools you can build',sq:' template',i:['Personal budget tracker spreadsheet','Net worth tracker','Freelance rate and hourly price calculator','30-day money habit challenge']},
+{t:'Learning projects',sq:' beginners',i:['Practice investing with a simulator (no real money)','Write your personal financial plan','Test a small side business idea','Build your emergency fund step by step']}]},
+{k:'apps',e:'📲',l:'Apps',h:'Apps',g:[
+{t:'Budget & expense tracking',sq:' app',n:'Availability varies by country. Check reviews, permissions and pricing first.',i:['Wallet by BudgetBakers','Monefy','Spendee','Goodbudget','YNAB','Google Sheets or Excel templates']},
+{t:'Apps you added',sq:' app',n:'From your list.',i:['Navy Shares','Money Fellows','Safe']},
+{t:'Banking & investing',sq:' app',i:['Your bank’s mobile app','Mobile wallets offered by your bank or telecom','Thndr (Egypt investing app; check it fits you and is regulated)']},
+{t:'Freelance & business',sq:' app',i:['Canva','Notion','Trello','Zoho Invoice','Google Drive']},
+{t:'Security',sq:' app',i:['Password manager (such as Bitwarden)','Authenticator app for two-factor login','Phone lock and biometrics']},
+{t:'Learning',sq:' app',i:['Investopedia','Khan Academy','Coursera']}]},
+{k:'master',e:'🧭',l:'Master Guide',h:'The Money & Wealth-Building Master Guide',g:[
+{t:'Introduction',q:['Building wealth is not simply about earning more money. It involves developing financial knowledge, valuable skills, disciplined habits, good judgment, emotional control, and the ability to protect what you earn.','The money-building journey divided into 12 major areas:'],i:LS(`Financial mindset and identity.
+Wealth-building beliefs.
+Money affirmations.
+Financial intelligence and practical skills.
+Habits and behaviors of wealthy people.
+Sources of wealth and income.
+Money management and banking.
+Protecting your money and avoiding scammers.
+Identifying financial manipulators (money pirates).
+Learning from successful and generous people.
+Building a professional and entrepreneurial identity.
+A practical roadmap for your financial future.`),a:['One important distinction: a wealthy mindset can help you make better decisions, but affirmations, manifestation, and positive thinking do not independently create wealth. Financial progress comes from actions, knowledge, opportunities, and consistent decisions.']},
+{t:'1. The financial identity',q:['Who do you want to become? Your financial identity is the way you think, feel, behave, and make decisions regarding money.','Instead of asking only, “How can I make more money?”, ask: “What kind of person do I need to become to earn, manage, protect, and grow money responsibly?”'],i:LS(`# 10 characteristics of a financially intelligent person
+Takes responsibility for financial decisions.
+Understands the difference between needs and wants.
+Thinks long-term rather than chasing instant gratification.
+Continuously learns about money.
+Understands risks before making decisions.
+Develops valuable skills.
+Knows how to negotiate.
+Protects personal and financial information.
+Avoids comparing their financial situation with others.
+Builds multiple legitimate income opportunities over time.
+# 33 questions to discover your financial identity. These are reflection questions, not a psychological or scientifically validated financial test. Five sections: 1. Money beliefs, 2. Financial behavior, 3. Financial knowledge, 4. Income and career, 5. Future and values.
+# Money beliefs
+What did my family teach me about money?
+Do I associate money with freedom, stress, security, or status?
+Do I believe that I can learn to manage money well?
+Do I feel uncomfortable discussing money?
+What do I believe makes someone wealthy?
+Do I think earning money must always involve exhaustion?`)},
+{t:'2. Money beliefs: 30 to develop',sq:' mindset',q:['Your beliefs influence your financial decisions. The goal is to replace unhelpful assumptions with realistic, empowering beliefs.'],n:'Unhelpful belief → Healthier belief',i:PR(`Money is difficult to understand.|Financial literacy is learnable.
+Rich people are always lucky.|Wealth can involve skill, planning and opportunity.
+I must spend money to look successful.|Financial stability matters more than appearances.
+Saving is pointless.|Saving creates financial flexibility.
+I am bad with money.|I can improve my financial habits.
+I need to get rich quickly.|Sustainable progress takes time.
+I should trust people who promise returns.|Every financial claim needs verification.
+More income means more wealth.|Wealth depends on what I keep and manage.
+Debt is always good.|Debt needs careful evaluation.
+I cannot negotiate.|Negotiation is a learnable skill.
+I need expensive courses to succeed.|I can learn from credible free resources too.
+I should copy wealthy people’s lifestyles.|I should learn from their decisions.
+I must accept every opportunity.|I should evaluate opportunities carefully.
+I cannot start without a lot of money.|Some skills and businesses can start small.
+I should invest because everyone else does.|I should understand risks before acting.
+My salary determines my worth.|My financial situation does not define my value.
+I cannot make money from my skills.|Skills can become valuable services.
+Financial mistakes define me.|Mistakes can become lessons.
+I must please everyone financially.|I can establish financial boundaries.
+I should lend money to avoid embarrassment.|I can say no to unsuitable financial requests.
+Wealth means luxury.|Wealth can mean security and freedom.
+I have no time to learn about money.|Financial education deserves regular attention.
+I should spend everything I earn.|I can plan for current and future needs.
+There is only one way to earn.|There are different legitimate income models.
+I need to know everything before starting.|I can learn progressively.
+I cannot build wealth from a normal career.|A career can be a foundation for wealth.
+I should hide financial problems.|Seeking reliable guidance is responsible.
+Financial planning is boring.|Planning gives me more control.
+Other people’s success threatens mine.|I can learn from other people’s success.
+Wealth is only about me.|Money can also support family and community.`)},
+{t:'3. Money affirmations',q:['Affirmations are useful as reminders of the behaviors and values you want to develop. Choose ones that encourage responsibility rather than unrealistic expectations.'],i:LS(`# 30 financial affirmations
+I am capable of learning how to manage money wisely.
+I make informed financial decisions.
+I respect the value of money.
+I develop skills that create value for others.
+I deserve to be paid fairly for my work.
+I can build financial stability gradually.
+I am responsible for my financial choices.
+I do not need to impress people with expensive things.
+I protect my money and personal information.
+I recognize opportunities and evaluate them carefully.
+I can say no to financial pressure.
+I am becoming more financially knowledgeable.
+I plan before I spend.
+I value long-term security over temporary status.
+I can learn from financial mistakes.
+I do not compare my financial journey with others.
+I can develop more than one valuable skill.
+I make thoughtful decisions rather than emotional ones.
+I understand that real progress takes time.
+I respect my financial boundaries.
+I seek knowledge before making important decisions.
+I can build a meaningful and sustainable career.
+I use my resources responsibly.
+I choose honesty and integrity in business.
+I am careful about whom I trust with money.
+I can become more confident in financial conversations.
+I build habits that support my future.
+I value generosity without neglecting my responsibilities.
+I focus on creating value, not just looking successful.
+I am building a financially responsible future.
+# 10 money-related reminders
+Money is a tool, not your identity.
+Being wealthy and appearing wealthy are two different things.
+Financial independence requires knowledge.
+Never confuse an expensive lifestyle with financial success.
+Your reputation is an asset.
+Your time has value.
+Your skills can increase your earning potential.
+Not every opportunity deserves your attention.
+Never sacrifice your values for money.
+Being generous does not mean being financially irresponsible.`)},
+{t:'4. The eight sources of wealth',sq:' explained',q:['There is no single official classification of eight wealth sources. This is a practical framework for understanding different ways people build financial resources.'],i:AR(`1. Employment income|Salaries, professional careers, bonuses and promotions. Examples: marketing specialist, project manager, accountant, engineer.|
+2. Business ownership|Building a company, agency, shop, service business or startup.|
+3. Intellectual property|Books, original courses, software, designs, licensing and other creations.|
+4. Property ownership|Real estate and property-related business income.|
+5. Financial assets|Savings and, when appropriate and legally accessible, investments such as bonds, funds and shares. These carry different levels of risk.|
+6. Knowledge and expertise|Consulting, tutoring, training, coaching and specialized professional services.|
+7. Family and inherited resources|Inheritance, family businesses and assets transferred between generations.|
+8. Partnerships and networks|Joint ventures, business partnerships and revenue-sharing arrangements with clear agreements.|`),a:['Important: Having several income sources does not automatically make someone financially secure. A reliable primary source, good money management and appropriate risk controls are more important than collecting income streams.']},
+{t:'5. The five levels of wealth',sq:' explained',q:['A useful way to understand wealth is to look at financial progress in five stages.'],i:AR(`1. Financial survival|Meeting basic expenses. Main priority: Stability.|
+2. Financial security|Managing expenses and building savings. Main priority: Protection.|
+3. Financial flexibility|Having more control over money and choices. Main priority: Independence.|
+4. Financial growth|Building assets and sustainable income. Main priority: Long-term growth.|
+5. Financial freedom|Having sufficient resources to support your chosen lifestyle. Main priority: Sustainability and purpose.|`).concat(['# How to think at each level'],LS(`Survival: What do I need to cover?
+Security: How can I prepare for unexpected expenses?
+Flexibility: How can I increase my options?
+Growth: How can I create lasting value?
+Freedom: How can I use resources responsibly and meaningfully?`)),a:['These are learning categories, not a scientifically established ranking of people.']},
+{t:'6. Five dimensions of a balanced journey',q:['Your material mentions the five bodies (الأجساد الخمسة). You can use them as a reflection framework, without treating energy or spirituality as scientific financial mechanisms.'],i:LS(`# 1. Physical – الجسد المادي
+Build a sustainable daily routine.
+Maintain enough energy for work and learning.
+Develop healthy working habits.
+Take care of your sleep and general well-being.
+# 2. Energy – الجسد الطاقي
+Identify what improves or drains your motivation.
+Avoid constantly comparing yourself with others.
+Create an environment that supports concentration.
+Maintain realistic expectations.
+# 3. Emotional – الجسد المشاعري
+Understand emotional spending.
+Learn to manage financial anxiety.
+Avoid making decisions under pressure.
+Develop healthy boundaries.
+# 4. Intellectual – الجسد الفكري
+Study finance and business.
+Learn critical thinking.
+Research before deciding.
+Develop problem-solving skills.
+# 5. Spiritual and values – الجسد الروحي
+Define what ethical success means to you.
+Practice honesty.
+Be generous within your means.
+Decide what kind of contribution you want to make.`)},
+{t:'7. Financial skills you should master',q:['This is one of the most important sections. Financial knowledge should become a practical skill, not just something you read about.'],i:LS(`# A. Personal finance
+Budgeting.
+Tracking income and expenses.
+Saving.
+Emergency fund planning.
+Setting financial goals.
+Understanding inflation.
+Understanding purchasing power.
+Distinguishing assets from liabilities.
+Understanding net worth.
+Managing financial documents.
+# B. Banking knowledge
+Bank accounts.
+Savings accounts.
+Current accounts.
+Debit cards.
+Credit cards and their risks.
+Bank transfers.
+International transfers.
+Bank statements.
+Interest rates.
+Bank fees.
+Exchange rates.
+Bank customer rights.
+Recognizing unauthorized transactions.
+# C. Business and entrepreneurship
+Business models.
+Market research.
+Customer research.
+Sales.
+Marketing.
+Branding.
+Negotiation.
+Pricing.
+Profit and loss.
+Cash flow.
+Business budgeting.
+Customer retention.
+Project management.
+Business communication.
+# D. Investment literacy. Learn the meaning and risks of:
+Stocks.
+Bonds.
+Mutual funds.
+Exchange-traded funds.
+Real estate.
+Diversification.
+Compound growth.
+Liquidity.
+Volatility.
+Risk tolerance.
+Investment fees.
+Inflation-adjusted returns.
+# You should understand these concepts before considering any investment, rather than following online personalities or buying something because it is trending.
+# E. Wealth protection
+Financial privacy.
+Password security.
+Two-factor authentication.
+Identity theft prevention.
+Contract reading.
+Fraud detection.
+Insurance literacy.
+Understanding legal rights.
+Recognizing conflicts of interest.
+Keeping records of transactions.`)},
+{t:'8. The five types of money pirates',sq:' scam',q:['قراصنة المال. A financial-awareness exercise: think of money pirates as people or schemes that try to take advantage of your trust, lack of knowledge, or financial pressure.'],i:LS(`# 1. The fake investment expert – خبير الاستثمار الوهمي
+Promises guaranteed profits.
+Claims to have secret investment knowledge.
+Pressures you to transfer money quickly.
+Shows impressive lifestyles instead of verifiable records.
+Protection: Verify credentials, understand the product and never trust guaranteed-return claims.
+# 2. The digital thief – اللص الإلكتروني
+Fake bank messages.
+Phishing links.
+Fake shopping websites.
+Requests for passwords and verification codes.
+Protection: Never share your passwords, PIN or one-time verification codes.
+# 3. The contract manipulator – المتلاعب بالعقود
+Hides important conditions.
+Changes agreed prices.
+Uses unclear payment terms.
+Avoids written agreements.
+Protection: Read every condition, obtain written documentation and seek qualified advice before significant commitments.
+# 4. The emotional manipulator – المتلاعب عاطفياً
+Uses guilt to obtain money.
+Creates artificial emergencies.
+Exploits friendship or family relationships.
+Makes you feel selfish for refusing.
+Protection: Set boundaries and independently verify urgent financial requests.
+# 5. The fake opportunity seller – بائع الفرص الوهمية
+Fake jobs requiring upfront payments.
+Unrealistic business opportunities.
+Fake training certificates.
+Recruitment schemes disguised as employment.
+Protection: Verify the organization, job description, payment terms and actual business model.
+# Nine rules to avoid financial pirates
+Never rush a financial decision.
+Never share your banking passwords or verification codes.
+Verify identities independently.
+Never send money based only on a phone call or social media message.
+Read contracts before signing.
+Be suspicious of guaranteed profits.
+Never borrow money to participate in an unverified opportunity.
+Keep financial records and transaction confirmations.
+Ask a trusted adult or qualified professional to review unfamiliar financial commitments.
+# 20 warning signs of a financial scam
+Guaranteed profits.
+Pressure to act immediately.
+Secret investment strategies.
+Unverifiable testimonials.
+Fake celebrity endorsements.
+Requests for upfront job fees.
+Unexpected prize notifications.
+Requests for verification codes.
+Unfamiliar payment recipients.
+Refusal to provide a written agreement.
+Vague explanations of how money is generated.
+Unclear company ownership.
+Fake websites imitating legitimate businesses.
+Requests to keep transactions secret.
+Threats of account closure unless you click a link.
+Unexpected requests for identity documents.
+Requests to receive and forward money for someone else.
+Unusual changes to payment details.
+No clear refund policy.
+Claims that an opportunity is available only today.
+# A particularly important rule: Never allow another person to use your bank account to receive or transfer money. You could become involved in financial fraud without understanding what is happening.
+# What to do if you encounter a suspicious request
+Stop communicating through the suspicious link or number.
+Do not transfer money or disclose information.
+Contact the organization through its independently verified official channels.
+If banking information was exposed, contact your bank immediately.
+Preserve messages and transaction records.
+Report suspected fraud through the appropriate official channels.
+Involve a trusted adult.`)},
+{t:'9. Financial protection checklist',q:['These are habits to establish before managing significant amounts of money. Your money protection audit (15 items).'],i:LS(`Use unique passwords for financial accounts.
+Enable two-factor authentication where available.
+Never share OTPs, PINs or passwords.
+Use official banking applications and websites.
+Check transaction notifications.
+Review bank statements regularly.
+Keep personal identity documents secure.
+Avoid public Wi-Fi for sensitive financial activity.
+Verify payment details before confirming transfers.
+Never let strangers access your device remotely.
+Check websites before entering payment information.
+Keep copies of important contracts and receipts.
+Verify charities before donating.
+Check refund and cancellation conditions.
+Discuss unfamiliar financial commitments with a trusted adult.`)},
+{t:'10. New money versus old money',sq:' explained',q:['The expressions “old money” and “new money” are social and cultural labels, not reliable descriptions of someone’s character or financial intelligence.'],n:'Topic: Newly acquired wealth | Generational wealth',i:AR(`Origin|Newly acquired wealth: business, career, entrepreneurship. Generational wealth: assets accumulated across generations.|
+Financial challenge|Newly acquired wealth: maintaining and managing new resources. Generational wealth: preserving and transferring resources.|
+Main focus|Newly acquired wealth: building financial foundations. Generational wealth: long-term stewardship.|
+Education|Newly acquired wealth: learning financial management. Generational wealth: financial education across generations.|
+Risk|Newly acquired wealth: lifestyle inflation and poor planning. Generational wealth: poor governance and complacency.|
+Responsibility|Newly acquired wealth: creating sustainable systems. Generational wealth: maintaining and improving existing systems.|`).concat(['# Neither group is automatically more sophisticated, generous, elegant or intelligent.','# 10 lessons to learn from both'],LS(`Learn how wealth is created.
+Understand how wealth is maintained.
+Avoid unnecessary lifestyle inflation.
+Develop professional relationships.
+Understand legal and financial responsibilities.
+Build a reputation for reliability.
+Learn how businesses operate.
+Develop long-term thinking.
+Teach younger generations financial literacy.
+Use resources to create positive contributions.`))},
+{t:'11. Successful and generous people to study',sq:' biography',i:['# You mentioned Mohamed Salah and Tamer Hosny. I would build your inspiration list around three qualities:'].concat(LS(`Financial and professional achievement.
+Discipline and long-term career development.
+Contribution to society and other people.`),['# Remember that being wealthy does not automatically mean someone is kind. Study documented actions rather than assuming that a celebrity’s public image tells you everything about their private character.','# Egyptian and Arab figures'],AR(`1. Mohamed Salah|Study: professional discipline, international career development, consistency and humility. His donation to support people affected in Gaza through the Egyptian Red Crescent was publicly confirmed by the charity’s executive director in 2023.|
+2. Tamer Hosny|Study: artistic entrepreneurship, personal branding, audience relationships, entertainment business and career diversification. Use his career as a professional case study; evaluate charitable claims separately.|
+3. Naguib Sawiris|Study: entrepreneurship, business expansion, diversification and the Sawiris Foundation’s development work.|
+4. Samih Sawiris|Study: tourism development, hospitality, entrepreneurship and building business ecosystems.|
+5. Nassef Sawiris|Study: international business, corporate leadership and business diversification.|
+6. Sir Magdi Yacoub|Study: expertise, service, medical innovation and building institutions that help others.|`),['# International figures'],AR(`7. Bill Gates|Study: technology entrepreneurship, strategic thinking and organized philanthropy. The Gates Foundation publishes its financial and charitable work.|
+8. Warren Buffett|Study: business analysis, patience, simplicity and long-term financial thinking. Also study the importance of independently evaluating any investor’s decisions.|
+9. Oprah Winfrey|Study: communication, media entrepreneurship, personal branding and philanthropy.|
+10. Rihanna|Study: turning creative recognition into a business brand and building products around customer needs.|
+11. Dolly Parton|Study: creative ownership, business longevity and literacy philanthropy.|
+12. Melinda French Gates|Study: philanthropy, women’s economic opportunities and institutional leadership.|`),['# What to study about each person. Don’t just watch interviews about their lifestyle. Research:'],LS(`How did they start?
+What skills did they develop?
+What was their first major opportunity?
+How did they build their reputation?
+What problems did they solve?
+How did they develop their professional network?
+What failures did they experience?
+What businesses or organizations did they build?
+How do they contribute to society?
+What can you realistically learn from their journey?`))},
+{t:'12. Thirty secrets of wealth',q:['These are practical principles worth developing.'],i:LS(`Your earning ability is an important financial asset.
+Knowledge helps you recognize opportunities.
+Financial discipline matters as much as income.
+Your reputation can create opportunities.
+Communication is a valuable business skill.
+Negotiation can improve your professional outcomes.
+Understanding customers helps businesses succeed.
+Cash flow matters.
+Revenue is not the same as profit.
+Profit is not the same as cash available.
+Assets and liabilities are different.
+Inflation affects purchasing power.
+Lifestyle inflation can undermine financial progress.
+Financial records help you make better decisions.
+Contracts protect expectations.
+Diversification can reduce concentration risk.
+Every investment carries some form of risk.
+Compound growth rewards time, but does not guarantee profits.
+Debt requires careful management.
+Your professional network can create opportunities.
+A business must solve a real problem.
+Marketing without a good product cannot guarantee sustainable success.
+Customer trust is valuable.
+Learning to sell is useful in almost every industry.
+Financial privacy is essential.
+Generosity should be sustainable.
+A high income does not guarantee wealth.
+Wealth preservation requires ongoing attention.
+There is no guaranteed shortcut to financial independence.
+Your values should remain intact while pursuing financial success.`)},
+{t:'13. From passion to a business',q:['Your material also mentions moving from passion to professionalism. This is a useful business-development framework.','Six stages of turning an idea into a profession'],i:LS(`# Beginning your story – بداية قصتك
+Identify your strengths.
+Understand your interests.
+Define your values.
+Identify what you want to learn.
+# Beginning a business – بداية المشروع التجاري
+Find a real problem.
+Research the market.
+Identify customers.
+Develop an offer.
+Understand costs and pricing.
+Test the idea on a small scale.
+# Beginning relationships – بداية العلاقات
+Communication.
+Networking.
+Negotiation.
+Boundaries.
+Conflict resolution.
+Professional relationship management.
+# Beginning a new identity – بداية الهوية
+Develop your professional reputation.
+Define your standards.
+Improve your presentation.
+Establish consistent habits.
+# Beginning a goal – بداية الهدف
+Set measurable objectives.
+Divide goals into smaller steps.
+Establish deadlines.
+Track progress.
+Evaluate results.
+# Beginning a job – بداية الوظيفة
+CV writing.
+Interview skills.
+Professional communication.
+Workplace etiquette.
+Salary negotiation.
+Career development.
+# Skills particularly valuable in business and marketing. A useful professional skill collection includes:`).concat(AR(`Sales|Prospecting, pitching, closing|
+Marketing|Research, positioning, campaigns|
+Communication|Speaking, writing, presenting|
+Management|Planning, coordination, delegation|
+Finance|Budgeting, pricing, profitability|
+Research|Competitor and customer analysis|
+Digital|Analytics, platforms, automation|
+Leadership|Decision-making, accountability|
+Negotiation|Persuasion and agreements|
+Strategy|Planning and prioritization|`))},
+{t:'14. Financial habits to practice',q:['Here are 25 habits worth developing.'],i:LS(`# Daily
+Think before purchasing.
+Avoid impulsive purchases.
+Learn one new financial concept.
+Protect your personal information.
+Distinguish needs from wants.
+# Weekly
+Review your spending.
+Review your goals.
+Learn a business concept.
+Research one successful entrepreneur.
+Organize financial documents.
+# Monthly
+Review income and expenses.
+Review savings progress.
+Evaluate subscriptions.
+Review financial mistakes.
+Update financial goals.
+Study one banking topic.
+Learn about one type of scam.
+Assess your professional development.
+# Long-term
+Develop a valuable skill.
+Build a professional reputation.
+Develop an emergency savings habit when you have your own income.
+Understand financial products before using them.
+Establish financial boundaries.
+Learn how to evaluate business opportunities.
+Review your financial knowledge regularly.`)},
+{t:'15. Recommended education resources',q:['These are good starting points for financial literacy, business knowledge and financial safety.'],l:[['1. Khan Academy','https://www.khanacademy.org/','Personal finance, economics and mathematics.'],['2. Consumer Financial Protection Bureau','https://www.consumerfinance.gov/consumer-tools/','Consumer protection, financial decisions and avoiding scams.'],['3. Investor.gov','https://www.investor.gov/','Investment basics, fraud awareness and risk education.'],['4. FDIC','https://www.fdic.gov/','Banking concepts and deposit insurance information in the US context.'],['5. Central Bank of Egypt','https://www.cbe.org.eg/','Particularly important for understanding the Egyptian banking system, financial inclusion and local banking information.'],['6. OECD','https://www.oecd.org/financial/education/','Financial literacy, economic education and financial well-being.'],['7. SCORE','https://www.score.org/','Business planning, entrepreneurship and business education.'],['8. Harvard Business Review','https://hbr.org/','Leadership, management, strategy and professional development.']]},
+{t:'16. Your practical roadmap',q:['Rather than trying to master everything at once, organize your development into six stages.'],i:AR(`Stage 1 — Financial awareness|Learn financial terminology, money beliefs, spending habits, banking and financial safety.|
+Stage 2 — Financial control|Learn budgeting, savings, expense tracking, financial documentation and personal boundaries.|
+Stage 3 — Professional development|Develop communication, sales, marketing, research, management and digital skills.|
+Stage 4 — Income development|Understand employment, freelancing, business models and how to create value.|
+Stage 5 — Wealth education|Study assets, liabilities, inflation, investment principles, diversification and risk.|
+Stage 6 — Wealth protection and contribution|Learn fraud prevention, legal responsibilities, long-term planning, ethical business and sustainable generosity.|`).concat(['# My suggested learning schedule'],AR(`Week 1|Money beliefs and financial identity|
+Week 2|Budgeting and saving|
+Week 3|Banking and financial terminology|
+Week 4|Scams and financial protection|
+Week 5|Business and entrepreneurship|
+Week 6|Sales, marketing and negotiation|
+Week 7|Assets, liabilities and investment literacy|
+Week 8|Career development and financial planning|`),['# Your personal wealth-building notebook. I recommend creating a dedicated notebook with these sections:'],LS(`My financial identity.
+My money beliefs.
+My financial affirmations.
+My financial goals.
+Financial terminology dictionary.
+Banking knowledge.
+Financial protection and scam awareness.
+Successful people I study.
+Business ideas and opportunities.
+Skills I need to develop.
+Financial mistakes and lessons.
+My monthly progress review.`))},
+{t:'17. Ten principles to remember',i:LS(`Earn ethically.
+Spend consciously.
+Save consistently.
+Learn continuously.
+Protect carefully.
+Research independently.
+Build valuable skills.
+Maintain your reputation.
+Give responsibly.
+Think long-term.`),a:['The most important principle is this:','Don’t focus only on becoming a person who has money. Become a person who understands money, respects it, manages it responsibly, protects it and knows how to create value for others.']}]},
+{k:'finterms',e:'🏛',l:'Financial terms',h:'The Complete Financial Literacy & Wealth Protection Guide',g:[
+{t:'1. Banking terminology',sq:' meaning',q:['A comprehensive financial literacy glossary and practical guide: the English term, its Arabic equivalent and a clear explanation. It covers banking, taxes, accounting, investments, insurance, legal documents, financial protection and dealing with institutions, with particular attention to Egypt.','Banking terminology | مصطلحات البنوك'],i:AR(`Bank Account|An account used to deposit, withdraw and manage money.|حساب بنكي
+Account Holder|The person legally registered as the account owner.|صاحب الحساب
+Current Account|Account used for frequent transactions and payments.|حساب جاري
+Savings Account|Account designed to hold savings and potentially earn returns.|حساب توفير
+Joint Account|Account owned by two or more people.|حساب مشترك
+Business Account|Bank account used for business activities.|حساب تجاري
+Account Balance|Total recorded money in the account.|رصيد الحساب
+Available Balance|Money currently available to spend or withdraw.|الرصيد المتاح
+Minimum Balance|Minimum balance required under certain account conditions.|الحد الأدنى للرصيد
+Opening Deposit|Initial amount deposited to open an account.|مبلغ فتح الحساب
+Bank Statement|Official record of account transactions.|كشف حساب بنكي
+Transaction History|Record of incoming and outgoing transactions.|سجل المعاملات
+Deposit|Putting money into an account.|إيداع
+Withdrawal|Taking money out of an account.|سحب نقدي
+Cash Deposit|Depositing physical cash.|إيداع نقدي
+Cash Withdrawal|Withdrawing physical cash.|سحب نقدي
+Bank Transfer|Moving money between bank accounts.|تحويل بنكي
+Internal Transfer|Transfer between accounts within the same bank.|تحويل داخلي
+External Transfer|Transfer to another bank.|تحويل خارجي
+International Transfer|Sending money to another country.|تحويل دولي
+Incoming Transfer|Money received from another account.|تحويل وارد
+Outgoing Transfer|Money sent to another account.|تحويل صادر
+IBAN|International identifier for a bank account.|رقم الحساب المصرفي الدولي
+SWIFT/BIC Code|Code identifying a bank in international transfers.|رمز سويفت / رمز تعريف البنك
+Routing Number|Identifier used to route payments in certain banking systems.|رقم التوجيه المصرفي
+Bank Charges|Fees charged by a bank.|الرسوم المصرفية
+Maintenance Fee|Fee for maintaining an account.|رسوم صيانة الحساب
+Transfer Fee|Charge for transferring money.|رسوم التحويل
+ATM|Machine used for cash withdrawals and other banking services.|ماكينة الصراف الآلي
+Debit Card|Card that uses money from your bank account.|بطاقة خصم مباشر
+Credit Card|Card allowing you to borrow within an approved credit limit.|بطاقة ائتمان
+Prepaid Card|Card loaded with money before use.|بطاقة مسبقة الدفع
+PIN|Personal identification number.|الرقم السري للبطاقة
+CVV|Security code on a payment card.|رمز التحقق من البطاقة
+OTP|Temporary code used for authentication.|كلمة مرور لمرة واحدة
+Standing Order|Instruction for recurring payments.|أمر دفع مستديم
+Direct Debit|Authorization for an organization to collect payments.|خصم مباشر
+Overdraft|Facility allowing withdrawals beyond the available balance.|السحب على المكشوف
+Account Closure|Permanently closing a bank account.|إغلاق الحساب
+Dormant Account|Account with no activity for a specified period.|حساب راكد
+Account Freeze|Restriction preventing certain account activities.|تجميد الحساب
+Account Hold|Restriction placed on some or all funds.|حجز على الرصيد
+Maturity Date|Date when a financial product reaches its contractual end.|تاريخ الاستحقاق`)},
+{t:'2. Banking products and services',sq:' meaning',q:['Banking products | المنتجات والخدمات المصرفية'],i:AR(`Fixed-Term Deposit|Money deposited for an agreed period.|وديعة لأجل
+Certificate of Deposit (CD)|Bank product with specified terms and returns.|شهادة إيداع
+Fixed Interest Rate|Rate that remains unchanged for the agreed period.|سعر فائدة ثابت
+Variable Interest Rate|Rate that can change.|سعر فائدة متغير
+Annual Interest Rate|Interest rate expressed annually.|سعر الفائدة السنوي
+Monthly Interest Payment|Interest or return paid monthly.|صرف العائد شهرياً
+Quarterly Interest Payment|Return paid every three months.|صرف العائد ربع سنوياً
+Simple Interest|Interest calculated on the original principal.|فائدة بسيطة
+Compound Interest|Interest calculated on principal and accumulated interest.|فائدة مركبة
+Principal|Original amount deposited or borrowed.|أصل المبلغ
+Gross Interest|Interest before applicable deductions.|إجمالي الفائدة
+Net Interest|Interest remaining after applicable deductions.|صافي الفائدة
+Early Withdrawal|Withdrawing money before the agreed maturity date.|السحب المبكر
+Early Withdrawal Penalty|Financial deduction for withdrawing early, where applicable.|غرامة السحب المبكر
+Renewal|Extending or renewing a financial product.|تجديد
+Automatic Renewal|Renewal without a new manual instruction, under agreed terms.|تجديد تلقائي
+Deposit Insurance|Protection for eligible deposits under applicable rules.|ضمان الودائع
+Inflation|General increase in prices over time.|التضخم
+Purchasing Power|What money can actually buy.|القوة الشرائية
+Real Interest Rate|Interest rate adjusted for inflation.|سعر الفائدة الحقيقي
+Nominal Interest Rate|Stated interest rate before adjusting for inflation.|سعر الفائدة الاسمي`),a:['Important: In Egypt, understand the difference between the return on a savings account, a bank certificate and a time deposit. Their withdrawal rules, returns and fees can differ.']},
+{t:'3. Banking and payment security',sq:' meaning',q:['Account and payment security | أمان الحسابات والمدفوعات'],i:AR(`Two-Factor Authentication (2FA)|An additional identity verification step.|المصادقة الثنائية
+Multi-Factor Authentication (MFA)|Authentication using multiple verification factors.|المصادقة متعددة العوامل
+Encryption|Converting information into protected data.|التشفير
+Phishing|Fake messages or websites designed to steal information.|التصيد الاحتيالي
+Identity Theft|Using another person’s identity without permission.|سرقة الهوية
+Identity Fraud|Fraud involving stolen or false identity information.|الاحتيال باستخدام الهوية
+Social Engineering|Manipulating people into revealing information or taking actions.|الهندسة الاجتماعية
+SIM Swapping|Fraudulently taking control of someone’s phone number.|الاستيلاء على شريحة الهاتف
+Account Takeover|Unauthorized control of a financial account.|الاستيلاء على الحساب
+Data Breach|Unauthorized exposure of private information.|اختراق البيانات
+Unauthorized Transaction|Transaction made without the account owner’s authorization.|معاملة غير مصرح بها
+Fraudulent Transaction|Transaction involving deception or fraud.|معاملة احتيالية
+Chargeback|Reversal of an eligible card transaction through a dispute process.|استرداد المبلغ عبر البنك
+Dispute|Formal disagreement about a transaction.|اعتراض على معاملة
+Card Blocking|Preventing further use of a card.|إيقاف البطاقة
+Card Replacement|Issuing a new card.|استبدال البطاقة
+Security Alert|Notification of a potential security issue.|تنبيه أمني
+Fraud Monitoring|Monitoring transactions for suspicious activity.|مراقبة العمليات الاحتيالية
+KYC (Know Your Customer)|Identity and customer verification procedures.|اعرف عميلك
+AML (Anti-Money Laundering)|Measures to prevent money laundering.|مكافحة غسل الأموال
+CFT (Countering the Financing of Terrorism)|Measures to prevent terrorist financing.|مكافحة تمويل الإرهاب
+Source of Funds|Where particular money originated.|مصدر الأموال
+Source of Wealth|How a person’s overall wealth was accumulated.|مصدر الثروة
+Beneficial Owner|Person who ultimately owns or controls an asset or entity.|المستفيد الحقيقي`),a:['Security rules:','Never share your OTP, PIN, CVV or banking password.','Never allow strangers to access your banking app.','Verify the recipient before confirming a transfer.','Contact the bank through its official channels if you suspect fraud.','Never allow your bank account to be used as a pass-through account for another person’s money.']},
+{t:'4. Taxes and taxation',sq:' meaning',q:['Taxes and the tax system | الضرائب والنظام الضريبي','This is one of the most important areas of financial literacy, especially if you have employment income, freelance work, a business, investments or property.'],l:[['Egyptian Tax Authority','https://www.eta.gov.eg/en/home','Official resource'],['Egyptian Customs Authority','https://www.customs.gov.eg/','Official resource'],['Financial Regulatory Authority','https://fra.gov.eg/en/','Official resource']],i:AR(`Tax|Compulsory payment to the government.|ضريبة
+Taxpayer|Person or entity responsible for paying tax.|المكلّف بالضريبة
+Tax Authority|Government authority responsible for tax administration.|مصلحة الضرائب
+Tax Identification Number (TIN)|Identifier used to identify a taxpayer.|الرقم الضريبي
+Tax Registration|Registering with the relevant tax authority.|التسجيل الضريبي
+Tax Residency|Country in which someone is considered resident for tax purposes.|الإقامة الضريبية
+Taxable Income|Income subject to taxation.|الدخل الخاضع للضريبة
+Gross Income|Income before specified deductions.|إجمالي الدخل قبل الخصومات
+Net Income|Income remaining after specified deductions.|صافي الدخل
+Income Tax|Tax imposed on qualifying income.|ضريبة الدخل
+Corporate Tax|Tax imposed on qualifying company profits.|ضريبة الشركات
+Personal Income Tax|Tax imposed on individuals’ taxable income.|ضريبة دخل الأفراد
+Value Added Tax (VAT)|Tax applied to eligible goods and services.|ضريبة القيمة المضافة
+Withholding Tax|Tax deducted at source from certain payments.|ضريبة الخصم من المنبع
+Capital Gains Tax|Tax on qualifying profits from selling assets.|ضريبة الأرباح الرأسمالية
+Property Tax|Tax associated with qualifying real estate ownership or use.|الضريبة العقارية
+Customs Duty|Tax or duty imposed on imported goods.|الرسوم الجمركية
+Stamp Duty|Tax imposed on specified documents or transactions.|ضريبة الدمغة
+Payroll Tax|Tax associated with employment income.|ضريبة المرتبات والأجور
+Tax Bracket|Income range subject to a particular tax rate.|الشريحة الضريبية
+Tax Rate|Percentage used to calculate tax.|سعر الضريبة
+Tax Deduction|Eligible deduction that reduces taxable income.|خصم ضريبي
+Tax Credit|Amount that directly reduces tax payable.|ائتمان ضريبي / خصم من الضريبة المستحقة
+Tax Exemption|Income or activity exempted under applicable law.|إعفاء ضريبي
+Tax Allowance|An allowance recognized under applicable tax rules.|حد الإعفاء أو المبلغ المسموح بخصمه
+Tax Liability|Amount of tax legally owed.|الالتزام الضريبي
+Tax Return|Formal declaration of relevant income and tax information.|الإقرار الضريبي
+Tax Filing|Submitting required tax declarations.|تقديم الإقرار الضريبي
+Tax Deadline|Last date for filing or payment.|الموعد النهائي لتقديم الإقرار
+Tax Refund|Refund of tax paid in excess or otherwise refundable.|استرداد ضريبي
+Tax Audit|Examination of tax records by the authority.|فحص ضريبي
+Tax Compliance|Following tax laws and requirements.|الالتزام الضريبي
+Tax Planning|Lawful planning to manage tax obligations.|التخطيط الضريبي
+Tax Evasion|Illegal concealment or avoidance of tax obligations.|التهرب الضريبي
+Tax Avoidance|Arranging affairs within the law to reduce tax.|التجنب الضريبي
+Tax Penalty|Financial penalty for a tax violation.|غرامة ضريبية
+Tax Assessment|Official determination of tax due.|ربط الضريبة / تقدير الضريبة
+Tax Invoice|Invoice meeting applicable tax requirements.|فاتورة ضريبية
+Electronic Invoicing|Digital invoice issued through an approved system.|الفاتورة الإلكترونية
+Taxpayer Audit|Review of a taxpayer’s records.|مراجعة حسابات الممول`).concat(['# Egyptian tax institutions and concepts: learn the following'],AR(`Egyptian Tax Authority (ETA)||مصلحة الضرائب المصرية
+Egyptian Customs Authority||مصلحة الجمارك المصرية
+Real Estate Tax Authority||مصلحة الضرائب العقارية
+Tax Registration Number||رقم التسجيل الضريبي
+Electronic Tax Invoice||الفاتورة الإلكترونية
+Electronic Receipt||الإيصال الإلكتروني
+Tax Return Submission||تقديم الإقرار الضريبي
+Tax Clearance||شهادة أو مستند يفيد الموقف الضريبي، بحسب الإجراء`)),a:['Study the tax obligations relevant to employees, freelancers, business owners, investors and property owners separately. They are not necessarily subject to the same rules.']},
+{t:'5. Accounting and bookkeeping',sq:' meaning',q:['Accounting and bookkeeping | المحاسبة ومسك الدفاتر','These terms are essential for managing personal wealth and understanding businesses.'],i:AR(`Accounting|Recording, classifying and analyzing financial transactions.|المحاسبة
+Bookkeeping|Recording daily financial transactions.|مسك الدفاتر المحاسبية
+Financial Literacy|Ability to understand and manage financial matters.|الثقافة المالية
+Financial Statement|Formal financial report.|قائمة مالية
+Balance Sheet|Shows assets, liabilities and equity.|الميزانية العمومية / قائمة المركز المالي
+Income Statement|Shows revenue, expenses and profit or loss.|قائمة الدخل
+Cash Flow Statement|Shows cash entering and leaving.|قائمة التدفقات النقدية
+Assets|Things of economic value owned or controlled.|الأصول
+Liabilities|Debts and financial obligations.|الالتزامات / الخصوم
+Equity|Residual value after liabilities are deducted from assets.|حقوق الملكية
+Net Worth|Total assets minus total liabilities.|صافي الثروة
+Revenue|Money generated from business activities.|الإيرادات
+Expenses|Costs incurred.|المصروفات
+Profit|Financial gain after relevant expenses.|الربح
+Gross Profit|Revenue minus cost of goods sold.|إجمالي الربح
+Net Profit|Profit after all relevant expenses.|صافي الربح
+Operating Expenses|Costs of running a business.|المصروفات التشغيلية
+Cost of Goods Sold (COGS)|Direct costs of products sold.|تكلفة البضاعة المباعة
+Accounts Payable|Amounts a business owes.|الحسابات الدائنة
+Accounts Receivable|Amounts owed to a business.|الحسابات المدينة
+Inventory|Goods held for sale or production.|المخزون
+Depreciation|Allocation of a tangible asset’s cost over its useful life.|الإهلاك
+Amortization|Allocation of certain intangible asset costs over time.|الإطفاء
+Reconciliation|Comparing records to identify discrepancies.|التسوية المحاسبية
+Financial Year|Accounting period used for reporting.|السنة المالية
+Fiscal Year|Defined annual period for financial reporting or taxation.|السنة المالية الحكومية أو المحاسبية
+Audit|Examination of financial records.|المراجعة / التدقيق المالي
+Auditor|Professional who examines financial statements.|مراجع الحسابات
+Internal Controls|Procedures designed to protect assets and ensure reliable records.|الرقابة الداخلية
+Budget|Financial plan for income and expenses.|الميزانية التقديرية
+Forecast|Estimate of future financial performance.|التوقعات المالية
+Break-Even Point|Point where revenue equals total costs.|نقطة التعادل
+Working Capital|Current assets minus current liabilities.|رأس المال العامل
+Liquidity|Ability to meet obligations using available funds or liquid assets.|السيولة
+Solvency|Ability to meet financial obligations over the longer term.|الملاءة المالية`).concat(['# Three formulas you must memorize'],AR(`Net worth|Assets − Liabilities|صافي الثروة
+Profit|Revenue − Expenses|الربح
+Working capital|Current Assets − Current Liabilities|رأس المال العامل`))},
+{t:'6. Loans, credit and debt',sq:' meaning',q:['Loans, credit and debt | القروض والائتمان والديون'],i:AR(`Loan|Money borrowed that must be repaid.|قرض
+Personal Loan|Loan given to an individual.|قرض شخصي
+Mortgage|Loan secured against property.|قرض عقاري بضمان العقار
+Business Loan|Loan used for business purposes.|قرض تجاري
+Principal|Original borrowed amount.|أصل القرض
+Interest|Cost of borrowing money.|الفائدة
+APR|Annualized borrowing cost measure.|معدل النسبة السنوية
+Installment|Regular repayment amount.|قسط
+Down Payment|Initial payment toward a purchase.|مقدم
+Repayment|Returning borrowed money.|السداد
+Repayment Schedule|Dates and amounts of repayments.|جدول السداد
+Amortization Schedule|Breakdown of principal and interest repayments.|جدول استهلاك القرض
+Fixed Rate|Rate that stays unchanged during the agreed period.|سعر فائدة ثابت
+Variable Rate|Rate that may change.|سعر فائدة متغير
+Collateral|Asset pledged to secure a debt.|ضمان عيني
+Guarantor|Person accepting a specified guarantee obligation.|ضامن
+Default|Failure to meet repayment obligations.|التعثر في السداد
+Late Payment Fee|Charge for missing a payment deadline.|رسوم التأخير
+Grace Period|Period during which certain payment conditions apply.|فترة سماح
+Credit Limit|Maximum amount available to borrow on a credit facility.|الحد الائتماني
+Credit History|Record of borrowing and repayment.|التاريخ الائتماني
+Credit Report|Report describing credit-related history.|التقرير الائتماني
+Creditworthiness|Assessment of ability and reliability in repaying debt.|الجدارة الائتمانية
+Debt-to-Income Ratio|Debt payments compared with income.|نسبة الدين إلى الدخل
+Refinancing|Replacing an existing loan with another loan.|إعادة التمويل
+Early Repayment|Paying a debt before the scheduled end.|السداد المبكر
+Debt Restructuring|Changing debt repayment terms.|إعادة هيكلة الديون
+Debt Collection|Process of collecting outstanding debt.|تحصيل الديون
+Debt Settlement|Agreement to settle an outstanding debt.|تسوية الديون
+Bankruptcy|Formal legal process relating to inability to meet debts.|الإفلاس
+Insolvency|Inability to meet financial obligations.|الإعسار`),a:['Before taking a loan, always calculate the total amount you will repay, including interest, fees, insurance and penalties.']},
+{t:'7. Investments and wealth management',sq:' meaning',q:['Investment and wealth management | الاستثمار وإدارة الثروات'],i:AR(`Investment|Putting money into an asset or activity with the expectation of a return.|الاستثمار
+Investor|Person who invests money.|المستثمر
+Portfolio|Collection of investments.|المحفظة الاستثمارية
+Asset Allocation|Dividing investments across asset categories.|توزيع الأصول
+Diversification|Spreading investments across different assets.|التنويع الاستثماري
+Stock|Ownership share in a company.|سهم
+Shareholder|Owner of company shares.|مساهم
+Stock Exchange|Organized market for trading securities.|البورصة
+Bond|Debt security issued by a government or company.|سند
+Government Bond|Debt security issued by a government.|سند حكومي
+Treasury Bills|Short-term government debt instruments.|أذون الخزانة
+Mutual Fund|Pooled money invested according to a fund strategy.|صندوق استثمار مشترك
+ETF|Investment fund traded on an exchange.|صندوق متداول في البورصة
+Index Fund|Fund designed to track a market index.|صندوق مؤشر
+Real Estate Investment|Investing in property.|الاستثمار العقاري
+REIT|Fund investing in income-producing real estate.|صندوق استثمار عقاري متداول
+Commodity|Tradable raw material, such as gold.|سلعة استثمارية
+Gold Bullion|Gold in standardized bar or ingot form.|سبائك الذهب
+Dividend|Payments distributed to eligible shareholders.|توزيعات الأرباح
+Capital Gain|Profit from selling an asset for more than its cost.|ربح رأسمالي
+Capital Loss|Loss from selling an asset below its cost.|خسارة رأسمالية
+Yield|Income or return relative to an investment’s value.|العائد الاستثماري
+Return on Investment (ROI)|Measure of investment gain or loss relative to cost.|العائد على الاستثمار
+Compound Growth|Growth generated by accumulated returns.|النمو المركب
+Market Capitalization|Market value of a company’s outstanding shares.|القيمة السوقية للشركة
+Liquidity|Ease of converting an asset into cash.|السيولة
+Volatility|Degree of price movement.|التقلب
+Risk Tolerance|Ability and willingness to withstand investment losses.|القدرة على تحمل المخاطر
+Risk Management|Identifying and managing potential losses.|إدارة المخاطر
+Inflation Risk|Risk that inflation erodes purchasing power.|مخاطر التضخم
+Market Risk|Risk of losses caused by market movements.|مخاطر السوق
+Credit Risk|Risk that a borrower fails to pay.|مخاطر الائتمان
+Counterparty Risk|Risk that the other party fails to fulfill an agreement.|مخاطر الطرف المقابل
+Investment Horizon|Expected period of holding an investment.|الأفق الزمني للاستثمار
+Rebalancing|Adjusting investments to restore intended allocations.|إعادة توازن المحفظة
+Fundamental Analysis|Evaluating financial and economic factors.|التحليل الأساسي
+Technical Analysis|Studying price movements and trading patterns.|التحليل الفني
+Passive Investing|Investing to track a market or index rather than actively select investments.|الاستثمار السلبي
+Active Investing|Selecting investments to try to outperform a benchmark.|الاستثمار النشط
+Wealth Management|Coordinated management of financial assets and planning.|إدارة الثروات
+Asset Management|Managing investments on behalf of an owner or client.|إدارة الأصول
+Capital Preservation|Prioritizing the protection of invested capital.|الحفاظ على رأس المال`)},
+{t:'8. Personal finance and budgeting',sq:' meaning',q:['Personal finance and budgeting | التمويل الشخصي وإعداد الميزانية'],i:AR(`Personal Finance|Managing your individual financial affairs.|التمويل الشخصي
+Budgeting|Planning income and expenses.|إعداد الميزانية
+Monthly Income|Money received monthly.|الدخل الشهري
+Disposable Income|Income remaining after required deductions.|الدخل المتاح للإنفاق
+Discretionary Income|Money available for nonessential spending after necessary expenses.|الدخل التقديري / المتبقي للاختيارات
+Fixed Expenses|Regular expenses that are relatively stable.|المصروفات الثابتة
+Variable Expenses|Expenses that change.|المصروفات المتغيرة
+Essential Expenses|Necessary living expenses.|النفقات الأساسية
+Non-Essential Expenses|Optional expenses.|النفقات غير الأساسية
+Emergency Fund|Savings reserved for unexpected expenses.|صندوق الطوارئ
+Savings Rate|Percentage of income saved.|معدل الادخار
+Financial Goal|Specific financial objective.|هدف مالي
+Financial Planning|Organizing finances to achieve objectives.|التخطيط المالي
+Financial Independence|Having sufficient resources to support your needs without depending on others.|الاستقلال المالي
+Financial Freedom|Having financial flexibility and control over your choices.|الحرية المالية
+Passive Income|Income requiring relatively limited ongoing direct work, though assets still need management.|الدخل السلبي
+Active Income|Income earned through direct work or services.|الدخل النشط
+Multiple Income Streams|Income generated from different sources.|مصادر دخل متعددة
+Lifestyle Inflation|Spending more as income increases.|تضخم نمط المعيشة
+Opportunity Cost|Value of the next-best alternative given up.|تكلفة الفرصة البديلة
+Sinking Fund|Money set aside gradually for a planned future expense.|صندوق ادخار مخصص لهدف
+Financial Cushion|Extra money available to absorb unexpected costs.|احتياطي مالي
+Net Cash Flow|Difference between money coming in and going out.|صافي التدفق النقدي
+Financial Cushioning|Maintaining a buffer against financial shocks.|تكوين هامش أمان مالي`)},
+{t:'9. Insurance and risk management',sq:' meaning',q:['Insurance and risk management | التأمين وإدارة المخاطر'],i:AR(`Insurance|Financial protection against specified risks.|التأمين
+Insurance Policy|Contract specifying insurance coverage.|وثيقة التأمين
+Insurer|Company providing insurance.|شركة التأمين
+Policyholder|Person who owns the policy.|صاحب وثيقة التأمين
+Insured Person|Person covered by the policy.|الشخص المؤمن عليه
+Beneficiary|Person designated to receive specified benefits.|المستفيد
+Premium|Amount paid for insurance.|قسط التأمين
+Coverage|Risks and events covered.|التغطية التأمينية
+Exclusion|Event or situation not covered.|الاستثناء التأميني
+Deductible|Amount the insured must pay before applicable coverage.|مبلغ التحمل
+Claim|Formal request for insurance benefits.|مطالبة تأمينية
+Claim Settlement|Process of resolving and paying an insurance claim.|تسوية المطالبة التأمينية
+Sum Insured|Specified insured amount.|مبلغ التأمين
+Underwriting|Assessment of risk by an insurer.|الاكتتاب التأميني
+Liability Insurance|Protection against specified legal liabilities.|تأمين المسؤولية المدنية
+Life Insurance|Insurance providing specified benefits related to death.|تأمين على الحياة
+Health Insurance|Coverage for eligible healthcare costs.|التأمين الصحي
+Property Insurance|Coverage against specified property risks.|التأمين على الممتلكات
+Home Insurance|Insurance for specified risks affecting a home.|تأمين المنزل
+Travel Insurance|Coverage for certain travel-related risks.|تأمين السفر
+Vehicle Insurance|Coverage for specified vehicle-related risks.|تأمين السيارات
+Comprehensive Insurance|Broader vehicle or property coverage, subject to exclusions.|التأمين الشامل
+Third-Party Insurance|Coverage for specified liabilities toward other people.|تأمين ضد الغير
+Reinsurance|Insurance purchased by an insurance company to manage its own risk.|إعادة التأمين
+Risk Exposure|Extent to which someone is exposed to potential loss.|التعرض للمخاطر
+Risk Assessment|Identifying and evaluating potential risks.|تقييم المخاطر
+Risk Mitigation|Actions taken to reduce risk.|الحد من المخاطر`)},
+{t:'10. Legal and contractual terminology',sq:' meaning',q:['Legal and contractual terms | المصطلحات القانونية والتعاقدية','These terms are particularly important when dealing with banks, property, companies, investments and business agreements.'],i:AR(`Contract|Legally binding agreement.|عقد
+Agreement|Arrangement between parties.|اتفاقية
+Terms and Conditions|Rules governing a service or agreement.|الشروط والأحكام
+Fine Print|Detailed clauses that are easy to overlook.|الشروط المكتوبة بخط صغير
+Contractual Obligations|Responsibilities under a contract.|الالتزامات التعاقدية
+Breach of Contract|Failure to fulfill contractual obligations.|الإخلال بالعقد
+Liability|Legal responsibility.|المسؤولية القانونية
+Indemnity|Contractual obligation to compensate for specified losses.|التعويض / الالتزام بالتعويض
+Penalty Clause|Contractual clause specifying a penalty for certain breaches.|شرط جزائي
+Termination Clause|Clause explaining how a contract can end.|شرط إنهاء العقد
+Renewal Clause|Clause governing contract renewal.|شرط التجديد
+Cancellation Policy|Rules for canceling an agreement or service.|سياسة الإلغاء
+Refund Policy|Rules for receiving money back.|سياسة استرداد الأموال
+Confidentiality Agreement|Agreement to protect confidential information.|اتفاقية السرية
+Non-Disclosure Agreement (NDA)|Agreement not to disclose specified information.|اتفاقية عدم الإفصاح
+Power of Attorney|Legal authorization for someone to act on another person’s behalf.|توكيل رسمي
+Authorization|Permission to perform specified actions.|تفويض
+Signatory|Person authorized to sign.|الشخص المفوض بالتوقيع
+Witness|Person who witnesses a document or signature.|شاهد
+Notarization|Formal certification by an authorized official.|التوثيق الرسمي
+Arbitration|Dispute resolution outside ordinary court proceedings.|التحكيم
+Litigation|Resolving disputes through courts.|التقاضي
+Jurisdiction|Authority of a court or legal body.|الاختصاص القضائي
+Dispute Resolution|Process of resolving disagreements.|تسوية النزاعات
+Force Majeure|Exceptional events addressed by a contract that may affect performance.|القوة القاهرة
+Governing Law|Law governing a contract.|القانون الواجب التطبيق
+Due Diligence|Investigating an opportunity or party before committing.|الفحص النافي للجهالة / العناية الواجبة
+Legal Compliance|Following applicable laws and regulations.|الامتثال القانوني
+Consumer Rights|Legal protections for consumers.|حقوق المستهلك
+Consumer Complaint|Formal complaint about a product or service.|شكوى مستهلك`)},
+{t:'11. Wealth protection and asset ownership',sq:' meaning',q:['Wealth protection and asset ownership | حماية الثروة وملكية الأصول'],i:AR(`Asset Protection|Lawful measures to protect assets against risks.|حماية الأصول
+Estate Planning|Planning the management and transfer of assets.|التخطيط للتركة
+Estate|Assets and liabilities dealt with after death.|التركة / إجمالي ممتلكات المتوفى
+Inheritance|Property transferred after someone’s death.|الميراث
+Heir|Person legally entitled to inherit.|الوارث
+Will|Document expressing instructions concerning assets after death.|وصية
+Executor|Person responsible for carrying out a will where legally applicable.|منفذ الوصية
+Joint Ownership|Ownership of an asset by multiple people.|الملكية المشتركة
+Sole Ownership|Ownership by one person.|الملكية الفردية
+Co-ownership|Shared ownership of property.|الشيوع في الملكية
+Beneficial Ownership|Ultimate ownership or control of an asset.|الملكية المستفيدة / الملكية الفعلية
+Legal Ownership|Ownership recognized under the law.|الملكية القانونية
+Property Title|Legal document evidencing property ownership.|سند الملكية
+Title Deed|Document proving ownership rights.|وثيقة الملكية
+Property Valuation|Estimation of property value.|تقييم العقار
+Appraisal|Professional estimation of value.|التقييم
+Mortgage|Legal security interest over property.|رهن عقاري
+Lien|Legal claim or security interest over an asset.|حق امتياز / حق حبس
+Encumbrance|Claim or restriction affecting an asset.|عبء أو قيد على الملكية
+Asset Transfer|Transfer of ownership.|نقل ملكية الأصول
+Succession|Transfer of legal rights and obligations, including inheritance.|الخلافة في الحقوق والالتزامات
+Trust|Legal arrangement for holding and managing assets.|ائتمان / ترتيب ائتماني
+Family Office|Organization managing financial affairs for wealthy families.|مكتب إدارة الثروات العائلية
+Wealth Preservation|Protecting accumulated wealth over time.|الحفاظ على الثروة
+Wealth Transfer|Transfer of assets between people or generations.|نقل الثروة
+Succession Planning|Planning who will take over specified responsibilities or assets.|التخطيط للخلافة`),a:['Some of these concepts, especially trusts, wills, inheritance and powers of attorney, have different legal treatment in different countries. Don’t assume a foreign template is valid in Egypt.']},
+{t:'12. Business and entrepreneurship finance',sq:' meaning',q:['Business and entrepreneurship finance | التمويل التجاري وريادة الأعمال','These terms are valuable even if you are not currently running a company.'],i:AR(`Capital|Money or assets invested in a business.|رأس المال
+Startup Capital|Initial money used to start a business.|رأس مال تأسيسي
+Working Capital|Money available for day-to-day operations.|رأس المال العامل
+Share Capital|Capital represented by company shares.|رأس المال المصدر
+Equity Financing|Raising money in exchange for ownership.|التمويل مقابل حصص ملكية
+Debt Financing|Raising money through borrowing.|التمويل بالدين
+Investor|Person providing investment capital.|مستثمر
+Founder|Person who establishes a company.|مؤسس
+Co-founder|One of multiple founders.|شريك مؤسس
+Stakeholder|Person or organization affected by a business.|صاحب مصلحة
+Shareholder|Owner of company shares.|مساهم
+Partnership|Business arrangement between partners.|شراكة
+Franchise|Permission to operate under another business’s brand and model.|امتياز تجاري
+Revenue Model|How a business generates income.|نموذج الإيرادات
+Business Model|How a business creates and delivers value and earns revenue.|نموذج العمل
+Cash Burn Rate|Rate at which a business spends available cash.|معدل استهلاك النقدية
+Runway|How long a business can operate with its available cash.|المدة الزمنية المتاحة قبل نفاد السيولة
+Valuation|Estimated value of a company.|التقييم المالي للشركة
+Merger|Combination of companies.|اندماج
+Acquisition|Purchase or takeover of a company.|استحواذ
+Due Diligence|Investigation before a transaction.|الفحص النافي للجهالة
+Return on Equity (ROE)|Profitability relative to shareholder equity.|العائد على حقوق الملكية
+Return on Assets (ROA)|Profitability relative to assets.|العائد على الأصول
+EBITDA|Financial performance measure.|الأرباح قبل الفوائد والضرائب والإهلاك والاستهلاك
+Gross Margin|Gross profit as a proportion of revenue.|هامش الربح الإجمالي
+Net Margin|Net profit as a proportion of revenue.|هامش صافي الربح
+Accounts Payable|Money owed by a business.|الحسابات الدائنة
+Accounts Receivable|Money owed to a business.|الحسابات المدينة
+Invoice|Document requesting or recording payment.|فاتورة
+Purchase Order|Formal document authorizing a purchase.|أمر شراء
+Receipt|Proof of payment or receipt.|إيصال
+Quotation|Document stating proposed prices.|عرض سعر
+Purchase Agreement|Agreement governing a purchase.|عقد شراء`)},
+{t:'13. Foreign currencies and international banking',sq:' meaning',q:['Foreign currencies and international banking | العملات الأجنبية والخدمات المصرفية الدولية'],i:AR(`Foreign Exchange (Forex / FX)|Market for exchanging currencies.|سوق الصرف الأجنبي
+Exchange Rate|Value of one currency relative to another.|سعر الصرف
+Currency Conversion|Exchanging one currency for another.|تحويل العملات
+Base Currency|First currency in an exchange-rate pair.|العملة الأساسية
+Quote Currency|Second currency in an exchange-rate pair.|عملة التسعير
+Appreciation|Increase in a currency’s value.|ارتفاع قيمة العملة
+Depreciation|Decrease in a currency’s value.|انخفاض قيمة العملة
+Devaluation|Official reduction in a currency’s value under a managed system.|تخفيض قيمة العملة
+Currency Risk|Risk from exchange-rate movements.|مخاطر تقلب أسعار العملات
+Exchange Spread|Difference between quoted buying and selling rates.|هامش سعر الصرف
+Remittance|Money sent to another person, often internationally.|تحويل أموال
+Wire Transfer|Electronic transfer between financial institutions.|تحويل مصرفي إلكتروني
+Correspondent Bank|Bank providing services for another bank internationally.|بنك مراسل
+Cross-Border Payment|Payment between different countries.|مدفوعات عابرة للحدود
+International Banking|Banking across national borders.|الخدمات المصرفية الدولية
+Foreign Currency Account|Account holding a currency other than the domestic currency.|حساب بالعملة الأجنبية
+Currency Diversification|Holding funds in more than one currency.|تنويع العملات
+Currency Controls|Rules restricting currency transactions.|قيود التعامل في العملات الأجنبية
+Transfer Limit|Maximum amount allowed for a transfer.|حد التحويل
+Beneficiary Bank|Bank receiving a transfer.|بنك المستفيد
+Intermediary Bank|Bank facilitating an international payment.|بنك وسيط`)},
+{t:'14. Dealing with banks professionally',q:['How to deal with banks and financial institutions professionally. These are practical habits to develop.'],i:LS(`# Before visiting a bank
+Research the bank and its reputation.
+Check whether it is licensed and regulated.
+Identify exactly which service you need.
+Compare at least two or three suitable offers.
+Check the official fee schedule.
+Prepare the necessary identity and supporting documents.
+Write down your questions.
+Never rush because of an employee’s recommendation.
+# During your appointment
+Ask for the full name and position of the employee assisting you.
+Explain what you need, without sharing unnecessary private information.
+Ask for all charges, commissions and conditions.
+Ask whether the rate is fixed or variable.
+Request written documentation.
+Ask for a reference number for important requests.
+Read before signing.
+Take your time.
+Keep copies of everything.
+Don’t agree to additional products you don’t understand.
+# After your appointment
+Review the documents you received.
+Check that the terms match what you were told.
+Verify that your account details are correct.
+Monitor your account for unexpected transactions.
+Save the employee’s official contact details if appropriate.
+Follow up on outstanding requests.
+Record any complaints and their reference numbers.`)},
+{t:'15. How to avoid being financially scammed',sq:' scam',n:'Red flag → What you should do',i:[['Guaranteed high returns','Verify the investment and its risks independently.'],['Pressure to act immediately','Stop and take time to investigate.'],['No written contract','Don’t transfer money until you have adequate documentation.'],['Requests for OTPs','Never share them.'],['Unlicensed investment company','Check the relevant regulator’s register.'],['Hidden fees','Request a full written fee schedule.'],['Blank documents','Never sign them.'],['Someone wants to borrow your bank account','Refuse.'],['Unverified charity or fundraiser','Verify the organization and recipient.'],['Unexpected inheritance or prize','Don’t pay an upfront release fee without independent verification.'],['Fake bank representative','Contact the bank using its official number.'],['Suspicious payment link','Don’t open it or enter your information.'],['Unclear property ownership','Have a qualified lawyer verify the documents.'],['Investment without an exit strategy','Understand liquidity and withdrawal conditions first.'],['Financial adviser guaranteeing profits','Treat this as a serious warning sign.']]},
+{t:'16. Important financial institutions in Egypt',sq:' Egypt',q:['Know the difference between these institutions and what each one does.'],l:[['Central Bank of Egypt (CBE)','https://www.cbe.org.eg/','Official website'],['Financial Regulatory Authority (FRA)','https://fra.gov.eg/en/','Official website'],['Egyptian Tax Authority (ETA)','https://www.eta.gov.eg/','Official website'],['Egyptian Exchange (EGX)','https://www.egx.com.eg/','Official website'],['Consumer Protection Agency Egypt (CPA)','https://cpa.gov.eg/','Official website'],['Egyptian Money Laundering and Terrorist Financing Combating Unit','https://www.mlcu.org.eg/','Official website']],i:AR(`1. Central Bank of Egypt (CBE)|Supervises the banking system and monetary policy.|البنك المركزي المصري
+2. Financial Regulatory Authority (FRA)|Regulates non-banking financial activities, including insurance and capital markets.|الهيئة العامة للرقابة المالية
+3. Egyptian Tax Authority (ETA)|Tax registration, declarations, collection and compliance.|مصلحة الضرائب المصرية
+4. Egyptian Exchange (EGX)|Organized securities market.|البورصة المصرية
+5. Consumer Protection Agency Egypt (CPA)|Handles consumer rights and complaints.|جهاز حماية المستهلك
+6. Egyptian Money Laundering and Terrorist Financing Combating Unit|Responsible for receiving and analyzing relevant financial intelligence and supporting AML efforts.|وحدة مكافحة غسل الأموال وتمويل الإرهاب`)},
+{t:'17. Financial documents you should know how to read',sq:' document',q:['You should be able to recognize and understand these documents.'],i:AR(`Bank Statement|Tracks your money.|كشف حساب بنكي
+Account Opening Form|Contains account information and conditions.|نموذج فتح حساب
+Fee Schedule|Shows banking charges.|جدول الرسوم والمصاريف
+Terms and Conditions|Explains your obligations.|الشروط والأحكام
+Deposit Certificate|Documents a deposit product.|شهادة إيداع
+Loan Agreement|Specifies borrowing conditions.|عقد قرض
+Repayment Schedule|Shows repayment dates and amounts.|جدول السداد
+Tax Return|Reports taxable information.|الإقرار الضريبي
+Tax Invoice|Records taxable transactions.|فاتورة ضريبية
+Payslip|Explains salary and deductions.|مفردات المرتب / قسيمة الراتب
+Insurance Policy|Explains insurance coverage.|وثيقة التأمين
+Investment Statement|Shows investment holdings and transactions.|كشف حساب استثماري
+Brokerage Statement|Shows securities transactions.|كشف حساب لدى شركة السمسرة
+Property Title Deed|Evidence of property ownership.|سند ملكية العقار
+Purchase Agreement|Documents purchase conditions.|عقد الشراء
+Power of Attorney|Establishes specified legal authority.|التوكيل
+Audit Report|Reports the findings of an audit.|تقرير المراجعة
+Financial Statement|Shows financial performance or position.|قائمة مالية`)},
+{t:'18. Personal financial protection system',q:['These are practical habits worth developing.','Your financial organization checklist (25 items). Use the checkboxes to track them.'],i:LS(`# 1. Banking security
+Use unique banking passwords.
+Enable transaction notifications.
+Review bank statements regularly.
+Keep emergency bank contact numbers.
+Never share OTPs or PINs.
+# 2. Financial records
+Keep digital copies of important documents.
+Save receipts for significant purchases.
+Record major transfers.
+Maintain a personal income and expense spreadsheet.
+Review subscriptions and recurring payments.
+# 3. Financial planning
+Set financial goals.
+Build an emergency savings reserve.
+Track assets and liabilities.
+Review your budget monthly.
+Understand the costs of financial products.
+# 4. Legal protection
+Read contracts before signing.
+Verify companies and financial professionals.
+Understand ownership documents.
+Keep signed agreement copies.
+Seek qualified legal advice for significant commitments.
+# 5. Fraud prevention
+Verify payment recipients.
+Avoid suspicious investment offers.
+Check licenses and registrations.
+Never lend your bank account to someone.
+Report suspicious transactions immediately.`)},
+{t:'19. Questions a financially literate woman should always ask',q:['Save these questions and use them whenever you deal with money.'],i:LS(`# When someone offers you a financial product:
+What exactly am I buying?
+What are the benefits?
+What are the risks?
+What are the hidden costs?
+Is this institution licensed?
+Can I withdraw my money?
+What happens if I change my mind?
+What happens if the institution fails?
+# When buying property:
+Who legally owns the property?
+Is the property registered?
+Are there mortgages, liens or disputes?
+Are there outstanding payments?
+What are the maintenance costs?
+What taxes and registration fees apply?
+Can an independent lawyer verify the documents?
+# When starting a business:
+What is the total startup capital?
+What are the fixed and variable costs?
+What is the break-even point?
+What are the tax obligations?
+What licenses are required?
+What is the expected cash flow?
+What happens if revenue is lower than expected?
+# When someone asks for money:
+Why do they need it?
+Is it a gift or a loan?
+Can I afford to lose this money?
+Is there a written agreement?
+Am I being pressured?
+Could this transaction expose me to legal or financial risk?`)},
+{t:'20. Financial literacy learning roadmap',sq:' course',q:['I recommend studying these subjects in this order.','Financial literacy curriculum: a structured learning sequence'],i:[['Personal finance fundamentals','Budgeting, savings, income, expenses, net worth and financial goals.','='],['Banking and financial services','Accounts, cards, deposits, certificates, transfers, banking fees and consumer rights.','='],['Accounting','Assets, liabilities, equity, profit, cash flow and financial statements.','='],['Tax literacy','Income tax, VAT, tax registration, tax returns, deductions and compliance.','='],['Credit and debt management','Loans, interest, credit cards, repayment, guarantees and borrowing risks.','='],['Investment literacy','Stocks, bonds, funds, gold, real estate, risk and diversification.','='],['Insurance and risk management','Policies, coverage, exclusions, premiums and claims.','='],['Legal and financial protection','Contracts, ownership, inheritance, fraud, consumer rights and due diligence.','='],['Business finance','Company structures, capital, revenue, expenses, profitability and business taxation.','='],['Wealth management','Asset allocation, wealth preservation, financial planning and long-term financial independence.','=']]},
+{t:'21. Additional concepts and final recommendation',sq:' meaning',q:['Additional concepts you shouldn’t overlook. These subjects are often missing from basic financial education:'],i:AR(`Financial negotiation||التفاوض المالي
+Financial privacy||الخصوصية المالية
+Financial boundaries||الحدود المالية
+Consumer protection||حماية المستهلك
+Conflict of interest||تعارض المصالح
+Fiduciary duty||الواجب الائتماني
+Financial disclosure||الإفصاح المالي
+Financial transparency||الشفافية المالية
+Money laundering||غسل الأموال
+Insider trading||التداول بناءً على معلومات داخلية
+Ponzi scheme||مخطط بونزي
+Pyramid scheme||المخطط الهرمي
+Market manipulation||التلاعب بالسوق
+Predatory lending||الإقراض الاستغلالي
+Financial abuse||الاستغلال المالي
+Bankruptcy protection||الحماية القانونية في حالات الإفلاس
+Regulatory compliance||الامتثال للمتطلبات الرقابية
+Financial due diligence||الفحص المالي النافي للجهالة
+Cybersecurity||الأمن السيبراني
+Data privacy||خصوصية البيانات`).concat(['# My final recommendation','# Don’t try to memorize every term. Learn to recognize it, explain it, calculate it when relevant, and identify the questions it should make you ask.','# Since you’re building your financial knowledge, use this distinction:'],[['Know','Understand the terminology.','='],['Read','Understand bank statements, contracts, invoices and financial reports.','='],['Calculate','Work out interest, fees, returns, taxes and repayment totals.','='],['Verify','Check institutions, professionals, licenses and documents.','='],['Protect','Secure your money, identity and legal rights.','='],['Decide','Evaluate financial choices based on evidence rather than pressure.','=']]),a:['One additional precaution: for real bank accounts, investments, loans and legal agreements, involve a trusted parent or guardian while you’re under 18. Learn the concepts now, but don’t sign or enter financial commitments without appropriate legal authority.','The standard to aim for: you should never feel intimidated by financial terminology or pressured into a financial decision simply because someone claims to know more than you.']}]},
+{k:'biz',e:'📘',l:'Business terms',h:'Business & Accounting Terms (with Arabic)',g:[
+{t:'Introduction',q:['The most common and important Business and Accounting Terms in English, with simple explanations and Arabic translations, organized by category to make them easier to study and remember.']},
+{t:'1. General Business Terminology',sq:' meaning',i:AR(`Business|Commercial activity|الأعمال / التجارة
+Company|Business organization|شركة
+Corporation|Legally established company|مؤسسة / شركة مساهمة
+Enterprise|Business venture|مشروع / مؤسسة
+Entrepreneurship|Starting and managing businesses|ريادة الأعمال
+Entrepreneur|Person who starts a business|رائد أعمال
+Stakeholder|Person affected by a business|صاحب مصلحة
+Shareholder|Owner of company shares|مساهم
+Partnership|Business owned by partners|شراكة
+Startup|Newly established business|شركة ناشئة
+Subsidiary|Company controlled by another|شركة تابعة
+Headquarters|Main office|المقر الرئيسي
+Branch|Local office of a company|فرع
+Merger|Combining two companies|اندماج
+Acquisition|Purchasing another company|استحواذ
+Competition|Rivalry between businesses|منافسة
+Market share|Company’s portion of a market|الحصة السوقية
+Business strategy|Long-term business plan|استراتيجية الأعمال
+Operations|Day-to-day business activities|العمليات التشغيلية
+Expansion|Growing a business|التوسع`)},
+{t:'2. Accounting Terminology',sq:' meaning',i:AR(`Accounting|Recording financial transactions|المحاسبة
+Accountant|Person who manages accounts|محاسب
+Bookkeeping|Recording daily transactions|مسك الدفاتر
+Financial statement|Financial report|قائمة مالية
+Balance sheet|Statement of assets and liabilities|الميزانية العمومية
+Income statement|Report of income and expenses|قائمة الدخل
+Cash flow statement|Report of cash movements|قائمة التدفقات النقدية
+Assets|What a company owns|الأصول
+Liabilities|What a company owes|الالتزامات / الخصوم
+Equity|Owners’ financial interest|حقوق الملكية
+Revenue|Income from business activities|الإيرادات
+Expenses|Costs of running a business|المصروفات
+Profit|Money earned after costs|الربح
+Loss|Financial deficit|الخسارة
+Gross profit|Revenue minus cost of goods sold|إجمالي الربح
+Net profit|Profit after all expenses|صافي الربح
+Operating expenses|Daily operating costs|المصروفات التشغيلية
+Accounts payable|Money owed to suppliers|الحسابات الدائنة
+Accounts receivable|Money owed by customers|الحسابات المدينة
+Depreciation|Reduction in asset value over time|الإهلاك
+Amortization|Spreading an intangible asset’s cost|الإطفاء
+Inventory|Goods available for sale|المخزون
+Cost of goods sold (COGS)|Direct cost of products sold|تكلفة البضاعة المباعة
+Invoice|Document requesting payment|فاتورة
+Receipt|Proof of payment|إيصال
+Payroll|Employee salary payments|كشوف الرواتب
+Reconciliation|Matching financial records|التسوية / المطابقة
+Audit|Examination of financial records|المراجعة / التدقيق
+Taxation|System of collecting taxes|الضرائب
+Fiscal year|Company’s financial year|السنة المالية`)},
+{t:'3. Finance and Banking Terms',sq:' meaning',i:AR(`Finance|Management of money|التمويل
+Capital|Money invested in a business|رأس المال
+Investment|Putting money into something|الاستثمار
+Funding|Money provided for a project|التمويل
+Loan|Borrowed money|قرض
+Debt|Money owed|دين
+Interest rate|Cost of borrowing money|سعر الفائدة
+Principal|Original borrowed amount|أصل القرض
+Cash|Physical money|النقدية
+Liquidity|Ability to meet short-term obligations|السيولة
+Budget|Financial spending plan|الميزانية التقديرية
+Forecast|Prediction of future financial results|التوقعات المالية
+Return on investment (ROI)|Profit relative to investment|العائد على الاستثمار
+Assets under management|Investments managed by a firm|الأصول تحت الإدارة
+Credit|Ability to borrow money|الائتمان
+Debit|Accounting entry or card transaction|مدين
+Collateral|Asset pledged against a loan|ضمان
+Bankruptcy|Legal inability to repay debts|الإفلاس
+Insolvency|Inability to pay debts when due|الإعسار
+Dividend|Profit distributed to shareholders|توزيعات الأرباح`)},
+{t:'4. Marketing and Sales Terms',sq:' meaning',i:AR(`Marketing|Promoting products or services|التسويق
+Sales|Selling products or services|المبيعات
+Target audience|Intended customer group|الجمهور المستهدف
+Target market|Specific market a company serves|السوق المستهدف
+Brand|Company’s identity|العلامة التجارية
+Branding|Building a brand identity|بناء العلامة التجارية
+Customer acquisition|Gaining new customers|اكتساب العملاء
+Customer retention|Keeping existing customers|الاحتفاظ بالعملاء
+Lead|Potential customer|عميل محتمل
+Conversion rate|Percentage of leads becoming customers|معدل التحويل
+Revenue stream|Source of income|مصدر الإيرادات
+Pricing strategy|Method of setting prices|استراتيجية التسعير
+Market research|Studying a market|أبحاث السوق
+Demand|Customer desire for a product|الطلب
+Supply|Available products or services|العرض
+Sales target|Desired sales result|هدف المبيعات
+Profit margin|Profit as a percentage of revenue|هامش الربح
+Return customer|Customer who buys again|عميل متكرر`)},
+{t:'5. Management and Human Resources',sq:' meaning',i:AR(`Management|Organizing and directing resources|الإدارة
+Leadership|Guiding and inspiring people|القيادة
+Manager|Person responsible for a team|مدير
+Executive|Senior company decision-maker|مسؤول تنفيذي
+CEO|Chief Executive Officer|الرئيس التنفيذي
+CFO|Chief Financial Officer|المدير المالي
+COO|Chief Operating Officer|مدير العمليات
+HR|Human Resources|الموارد البشرية
+Recruitment|Hiring employees|التوظيف
+Performance|Quality of work|الأداء
+Productivity|Output relative to resources|الإنتاجية
+Delegation|Assigning tasks to others|تفويض المهام
+Accountability|Being responsible for results|المساءلة
+KPI|Key Performance Indicator|مؤشر الأداء الرئيسي
+Workforce|Company’s employees|القوى العاملة
+Compensation|Salary and benefits|التعويضات
+Promotion|Moving to a higher position|ترقية
+Resignation|Leaving a job voluntarily|استقالة`)},
+{t:'6. Economics and Business Strategy',sq:' meaning',i:AR(`Economy|System of production and trade|الاقتصاد
+Inflation|General increase in prices|التضخم
+Recession|Period of economic decline|الركود الاقتصادي
+GDP|Gross Domestic Product|الناتج المحلي الإجمالي
+Supply and demand|Relationship between availability and demand|العرض والطلب
+Monopoly|Market controlled by one seller|احتكار
+Oligopoly|Market dominated by few companies|احتكار القلة
+Competitive advantage|Advantage over competitors|ميزة تنافسية
+Risk management|Identifying and controlling risks|إدارة المخاطر
+SWOT analysis|Strengths, weaknesses, opportunities, threats|تحليل سوات
+Benchmarking|Comparing performance with competitors|المقارنة المعيارية
+Sustainability|Long-term responsible business practices|الاستدامة
+Diversification|Expanding into different activities|التنويع
+Market penetration|Increasing market share|اختراق السوق
+Scalability|Ability to grow efficiently|قابلية التوسع`)},
+{t:'7. Essential Business Expressions',sq:' meaning',q:['Phrases you’ll frequently encounter in professional conversations, meetings, reports, and business emails.'],i:AR(`Break even|Neither make a profit nor a loss|يصل إلى نقطة التعادل
+Cut costs|Reduce expenses|يخفض التكاليف
+Generate revenue|Produce income|يحقق إيرادات
+Make a profit|Earn money|يحقق ربحًا
+Incur a loss|Experience a financial loss|يتكبد خسارة
+Meet a deadline|Finish on time|يلتزم بالموعد النهائي
+Reach a target|Achieve a goal|يحقق هدفًا
+Make an investment|Invest money|يقوم باستثمار
+Close a deal|Finalize an agreement|يُتم صفقة
+Raise capital|Obtain investment funds|يجمع رأس المال
+Scale up|Expand operations|يوسع نطاق العمل
+Downsize|Reduce company size or workforce|يقلص حجم الشركة
+Outsource|Hire an external provider|يستعين بمصادر خارجية
+Follow up|Check on progress|يتابع
+Negotiate a contract|Discuss contract terms|يتفاوض على عقد`)},
+{t:'8. 15 Key Accounting Concepts',sq:' accounting',q:['Particularly important if you want to understand how companies actually manage their money.','The fundamental accounting equation','Assets = Liabilities + Equity','الأصول = الالتزامات + حقوق الملكية','Example: A company owns assets worth $100,000 and owes $40,000. Its equity is $60,000.','100,000 = 40,000 + 60,000','Other essential concepts'],i:AR(`Debit||مدين
+Credit||دائن
+Double-entry bookkeeping||نظام القيد المزدوج
+Accrual accounting||المحاسبة على أساس الاستحقاق
+Cash accounting||المحاسبة النقدية
+Working capital||رأس المال العامل
+Current assets||الأصول المتداولة
+Fixed assets||الأصول الثابتة
+Current liabilities||الالتزامات المتداولة
+Long-term liabilities||الالتزامات طويلة الأجل
+Retained earnings||الأرباح المحتجزة
+Trial balance||ميزان المراجعة
+General ledger||دفتر الأستاذ العام
+Journal entry||قيد اليومية
+Cost allocation||توزيع التكاليف`)},
+{t:'9. Recommended learning order',sq:' business english',i:AR(`Week 1|General business vocabulary|
+Week 2|Accounting fundamentals|
+Week 3|Finance and banking|
+Week 4|Marketing and sales|
+Week 5|Management and leadership|
+Week 6|Economics and business strategy|`)},
+{t:'10. Test your knowledge',quiz:1}]},
+{k:'shark',e:'🦈',l:'Shark Tank',h:'Shark Tank Business Vocabulary Dictionary',g:[
+{t:'Introduction',q:['The business, finance, investment and negotiation vocabulary used by the investors (the Sharks) and entrepreneurs on Shark Tank: asking for investment, company valuation, equity, profit, sales, negotiations and deal-making.']},
+{t:'1. Investment and deal terminology',sq:' meaning',i:AR(`Investment|Money put into a business|استثمار
+Investor|Person who invests money|مستثمر
+Equity|Ownership in a company|حصة ملكية
+Equity stake|Percentage of ownership|نسبة ملكية
+Ownership|Legal possession of a business|ملكية
+Valuation|Estimated worth of a company|تقييم الشركة
+Company valuation|Total estimated business value|القيمة التقديرية للشركة
+Offer|Proposed investment terms|عرض
+Counteroffer|Alternative proposed offer|عرض مضاد
+Deal|Investment agreement|صفقة
+Partnership|Business relationship between parties|شراكة
+Stake|Ownership percentage|حصة
+Funding|Money provided to a business|تمويل
+Capital|Money used to operate or grow a business|رأس المال
+Seed funding|Early-stage investment|تمويل أولي
+Venture capital|Investment in high-growth businesses|رأس المال الجريء
+Angel investor|Individual investing in startups|مستثمر ملائكي
+Bootstrapping|Building a business using personal funds|التمويل الذاتي
+Dilution|Reduction in ownership percentage|تخفيف نسبة الملكية
+Exit strategy|Plan for leaving an investment|استراتيجية التخارج`)},
+{t:'2. Financial performance and accounting',sq:' meaning',q:['Among the most frequently discussed terms when Sharks question entrepreneurs about their numbers.'],i:AR(`Revenue|Total money generated from sales|الإيرادات
+Annual revenue|Total sales in one year|الإيرادات السنوية
+Monthly revenue|Total sales in one month|الإيرادات الشهرية
+Gross revenue|Revenue before deductions|إجمالي الإيرادات
+Net revenue|Revenue after applicable deductions|صافي الإيرادات
+Profit|Money remaining after costs|الربح
+Gross profit|Revenue minus direct product costs|إجمالي الربح
+Net profit|Profit after all expenses|صافي الربح
+Gross margin|Gross profit as a percentage of revenue|هامش الربح الإجمالي
+Net margin|Net profit as a percentage of revenue|هامش صافي الربح
+Profitability|Ability to generate profit|القدرة على تحقيق الأرباح
+Loss|Financial deficit|خسارة
+Operating expenses|Costs of running a business|المصروفات التشغيلية
+Overhead|Ongoing indirect business costs|التكاليف العامة
+COGS|Cost of Goods Sold|تكلفة البضاعة المباعة
+Cash flow|Money coming into and leaving a business|التدفق النقدي
+Cash flow positive|More cash coming in than going out|تدفق نقدي إيجابي
+Cash flow negative|More cash going out than coming in|تدفق نقدي سلبي
+Burn rate|Rate at which a startup spends its cash|معدل استهلاك النقد
+Runway|How long available cash will last|المدة المتبقية قبل نفاد السيولة
+Break-even point|Point where revenue equals total costs|نقطة التعادل
+EBITDA|Earnings Before Interest, Taxes, Depreciation and Amortization|الأرباح قبل الفوائد والضرائب والإهلاك والإطفاء
+ROI|Return on Investment|العائد على الاستثمار
+Unit economics|Revenue and costs associated with one unit or customer|اقتصاديات الوحدة
+Working capital|Current assets minus current liabilities|رأس المال العامل
+Accounts receivable|Money customers owe the company|الحسابات المدينة
+Accounts payable|Money the company owes suppliers|الحسابات الدائنة`)},
+{t:'3. Valuation and ownership terms',sq:' meaning',i:AR(`Asking price|Amount requested by the entrepreneur|المبلغ المطلوب
+Ask|Investment amount requested in exchange for equity|طلب الاستثمار
+Valuation|Estimated worth of the business|تقييم الشركة
+Pre-money valuation|Company value before investment|تقييم ما قبل الاستثمار
+Post-money valuation|Company value after investment|تقييم ما بعد الاستثمار
+Equity percentage|Percentage of ownership offered|نسبة الملكية المعروضة
+Equity stake|Ownership portion in a company|حصة ملكية
+Minority stake|Less than 50% ownership|حصة أقلية
+Majority stake|More than 50% ownership|حصة أغلبية
+Controlling interest|Ownership giving control over decisions|حصة مسيطرة
+Founder|Person who establishes a company|المؤسس
+Co-founder|One of multiple founders|شريك مؤسس
+Cap table|Record of company ownership|جدول هيكل الملكية
+Shareholder|Owner of company shares|مساهم
+Dilution|Reduction in ownership percentage|تخفيف الملكية
+Sweat equity|Ownership earned through work rather than cash|حصة مقابل الجهد والعمل
+Exit|Investor’s departure from an investment|التخارج
+Acquisition|Purchase of one company by another|الاستحواذ
+IPO|Initial Public Offering|الطرح العام الأولي`),a:['A very important Shark Tank example. An entrepreneur says: “I am asking for $200,000 in exchange for 10% equity.” This means:','Investment requested: $200,000.','Equity offered: 10%.','Implied post-money valuation: $2 million.','Implied pre-money valuation: $1.8 million.']},
+{t:'4. Investment structures and negotiation',sq:' meaning',i:AR(`Royalty|Payment based on sales or units sold|إتاوة / نسبة من المبيعات
+Royalty deal|Investment involving royalty payments|صفقة مقابل إتاوة
+Perpetuity|Something that continues indefinitely|الاستمرارية إلى أجل غير محدد
+Perpetual royalty|Royalty paid indefinitely|إتاوة مستمرة
+Licensing|Giving another party rights to use intellectual property|الترخيص
+Licensing agreement|Contract granting usage rights|اتفاقية ترخيص
+Debt financing|Raising money through borrowing|التمويل بالدين
+Equity financing|Raising money by selling ownership|التمويل مقابل حصص ملكية
+Convertible note|Loan that can convert into equity|سند قابل للتحويل
+Line of credit|Available borrowing facility|تسهيل ائتماني
+Interest|Cost of borrowing money|الفائدة
+Principal|Original loan amount|أصل القرض
+Recoup|Recover the original investment|استرداد الاستثمار
+Return|Money earned from an investment|العائد
+Term sheet|Document outlining investment conditions|مذكرة الشروط
+Due diligence|Detailed investigation before finalizing an investment|الفحص النافي للجهالة
+Counteroffer|Alternative offer during negotiations|عرض مضاد
+Contingent deal|Deal dependent on certain conditions|صفقة مشروطة
+Advisory shares|Equity given for advice and expertise|حصص مقابل الاستشارات
+Board seat|Position on the company’s board|مقعد في مجلس الإدارة
+Earn-back|Opportunity to regain some ownership under agreed conditions|استرداد جزء من الملكية
+Exclusivity|Exclusive rights granted to one party|الحصرية`)},
+{t:'5. Sales, marketing and customers',sq:' meaning',i:AR(`Sales|Selling products or services|المبيعات
+Sales volume|Number of units sold|حجم المبيعات
+Sales revenue|Money generated from sales|إيرادات المبيعات
+Retail price|Price paid by the final customer|سعر التجزئة
+Wholesale price|Price charged to retailers|سعر الجملة
+Markup|Amount added to the cost to set a selling price|نسبة الزيادة على التكلفة
+Discount|Reduction in price|خصم
+Margin|Difference between selling price and cost, or a profit ratio|هامش الربح
+Customer acquisition|Gaining new customers|اكتساب العملاء
+CAC|Customer Acquisition Cost|تكلفة اكتساب العميل
+LTV|Lifetime Value|القيمة الدائمة للعميل
+CLV|Customer Lifetime Value|القيمة الإجمالية للعميل طوال فترة تعامله
+Conversion rate|Percentage of prospects who become customers|معدل التحويل
+Customer retention|Keeping existing customers|الاحتفاظ بالعملاء
+Customer churn|Rate at which customers leave|معدل فقدان العملاء
+Repeat purchase|Buying the same product again|إعادة الشراء
+Lead generation|Finding potential customers|توليد العملاء المحتملين
+Sales funnel|Stages leading to a purchase|قمع المبيعات
+Target audience|Intended customer group|الجمهور المستهدف
+Market penetration|Increasing market share|اختراق السوق
+Brand awareness|How familiar people are with a brand|الوعي بالعلامة التجارية
+Customer loyalty|Customers’ continued preference for a brand|ولاء العملاء
+B2B|Business to Business|التعامل بين الشركات
+B2C|Business to Consumer|التعامل بين الشركة والمستهلك
+D2C|Direct to Consumer|البيع المباشر للمستهلك
+Distribution channel|Route through which products reach customers|قناة التوزيع`)},
+{t:'6. Startup and entrepreneurship',sq:' meaning',i:AR(`Startup|Newly established business|شركة ناشئة
+Business model|How a company makes money|نموذج العمل
+Business plan|Detailed plan for a business|خطة العمل
+Business opportunity|Potential profitable venture|فرصة تجارية
+Scalability|Ability to grow efficiently|قابلية التوسع
+Scalable business|Business capable of expanding|مشروع قابل للتوسع
+Traction|Evidence of business growth and customer demand|مؤشرات النجاح والنمو
+Proof of concept (POC)|Evidence that an idea can work|إثبات إمكانية التنفيذ
+MVP|Minimum Viable Product|الحد الأدنى من المنتج القابل للتطبيق
+Prototype|Early model of a product|نموذج أولي
+Pivot|Changing business direction or strategy|تغيير مسار المشروع
+Innovation|Introducing something new|الابتكار
+Disruptive innovation|Innovation that transforms an industry|ابتكار يغير قواعد الصناعة
+Competitive advantage|Something that makes a business stronger than competitors|ميزة تنافسية
+Differentiation|Making a product distinct from competitors|التميز
+Market fit|Match between product and market needs|توافق المنتج مع السوق
+Product-market fit|Product satisfying strong market demand|ملاءمة المنتج للسوق
+Market size|Total potential market|حجم السوق
+TAM|Total Addressable Market|إجمالي السوق المستهدف
+SAM|Serviceable Available Market|السوق المتاح للخدمة
+SOM|Serviceable Obtainable Market|الحصة الممكن الحصول عليها
+Bootstrapped|Started using personal funds|ممول ذاتيًا
+Pre-revenue|Business not yet generating revenue|لم يحقق إيرادات بعد
+Seed round|Early startup funding round|جولة التمويل الأولي
+Series A|First major institutional funding round|جولة التمويل الأولى
+Unicorn|Startup valued at $1 billion or more|شركة ناشئة بقيمة مليار دولار أو أكثر`)},
+{t:'7. Product, manufacturing and IP',sq:' meaning',q:['Particularly important when entrepreneurs present inventions, physical products, or consumer brands.'],i:AR(`Patent|Legal protection for an invention|براءة اختراع
+Patent pending|Patent application filed but not yet granted|طلب براءة اختراع قيد المراجعة
+Trademark|Legal protection for a brand identifier|علامة تجارية
+Copyright|Legal protection for creative work|حقوق النشر
+Intellectual property (IP)|Creations of the mind protected by law|الملكية الفكرية
+Proprietary|Exclusively owned or controlled|مملوك حصريًا
+Trade secret|Confidential business information|سر تجاري
+Infringement|Unauthorized use of protected rights|انتهاك الحقوق
+Manufacturing|Producing goods|التصنيع
+Manufacturer|Company that produces goods|الشركة المصنعة
+Supplier|Provider of materials or products|المورد
+Distributor|Company distributing products|الموزع
+Inventory|Goods held in stock|المخزون
+Stock|Available goods|البضاعة المتاحة
+Supply chain|Network involved in producing and delivering goods|سلسلة الإمداد
+Landed cost|Total cost of getting a product to its destination|التكلفة الإجمالية لوصول المنتج
+Wholesale|Selling products in large quantities|البيع بالجملة
+Retail|Selling directly to consumers|البيع بالتجزئة
+Purchase order|Official order for goods|أمر شراء
+MOQ|Minimum Order Quantity|الحد الأدنى لكمية الطلب
+Fulfillment|Processing and delivering customer orders|تنفيذ وتجهيز الطلبات
+Logistics|Transportation and storage management|الخدمات اللوجستية
+Licensing rights|Rights to use intellectual property|حقوق الترخيص`)},
+{t:'8. Performance and growth metrics',sq:' meaning',i:AR(`KPI|Key Performance Indicator|مؤشر الأداء الرئيسي
+EBITDA|Earnings before interest, taxes, depreciation and amortization|الأرباح قبل الفوائد والضرائب والإهلاك والإطفاء
+GMV|Gross Merchandise Value|إجمالي قيمة البضائع المباعة
+ARR|Annual Recurring Revenue|الإيرادات السنوية المتكررة
+MRR|Monthly Recurring Revenue|الإيرادات الشهرية المتكررة
+CAGR|Compound Annual Growth Rate|معدل النمو السنوي المركب
+AOV|Average Order Value|متوسط قيمة الطلب
+ARPU|Average Revenue Per User|متوسط الإيرادات لكل مستخدم
+DAU|Daily Active Users|المستخدمون النشطون يوميًا
+MAU|Monthly Active Users|المستخدمون النشطون شهريًا
+Churn rate|Rate of customer loss|معدل فقدان العملاء
+Retention rate|Rate of customer retention|معدل الاحتفاظ بالعملاء
+Growth rate|Speed of business growth|معدل النمو
+Market share|Percentage of the market controlled by a company|الحصة السوقية
+Forecast|Prediction of future performance|التوقعات
+Projection|Estimated future financial results|التقديرات المستقبلية
+Benchmark|Standard used for comparison|معيار للمقارنة`)},
+{t:'9. Expressions you’ll hear Sharks say',sq:' meaning',q:['Knowing the terms is one thing; understanding how investors actually use them in conversations is another.'],i:AR(`What’s your ask?|How much investment are you seeking?|ما حجم الاستثمار الذي تطلبه؟
+What’s your valuation?|How much is your company worth?|ما تقييم شركتك؟
+What’s your top line?|What is your total revenue?|كم تبلغ إيراداتك؟
+What’s your bottom line?|What is your net profit?|كم يبلغ صافي أرباحك؟
+What’s your gross margin?|How much do you earn after direct costs?|ما هامش ربحك الإجمالي؟
+What’s your net margin?|What percentage of revenue is net profit?|ما هامش صافي الربح؟
+How much skin do you have in the game?|How much of your own money have you invested?|ما حجم استثمارك الشخصي في المشروع؟
+What’s your cost per unit?|How much does one unit cost?|ما تكلفة الوحدة الواحدة؟
+What’s your selling price?|At what price do you sell it?|ما سعر البيع؟
+How much have you sold to date?|What are your cumulative sales?|كم بلغت مبيعاتك حتى الآن؟
+Are you profitable?|Are you making a profit?|هل تحقق أرباحًا؟
+Are you cash-flow positive?|Is more cash coming in than going out?|هل التدفق النقدي لديك إيجابي؟
+What’s your customer acquisition cost?|How much does acquiring a customer cost?|ما تكلفة اكتساب العميل؟
+What’s your competitive advantage?|What makes you better than competitors?|ما ميزتك التنافسية؟
+What’s your exit strategy?|How do you plan to exit the investment?|ما استراتيجية التخارج؟
+I’m out.|I don’t want to invest.|أنا خارج الصفقة.
+I’ll make you an offer.|I want to propose an investment deal.|سأقدم لك عرضًا.
+That’s my final offer.|I won’t change my offer.|هذا عرضي النهائي.
+We have a deal.|We have reached an agreement.|اتفقنا، تمت الصفقة.
+I want a bigger piece of the pie.|I want a larger ownership percentage.|أريد حصة أكبر من الشركة.
+I don’t like the numbers.|The financial figures don’t convince me.|الأرقام لا تقنعني.
+I don’t see a return on my investment.|I don’t believe this investment will be profitable.|لا أرى عائدًا على استثماري.`)},
+{t:'10. Important financial formulas',sq:' formula',q:['These calculations will help you understand the questions Sharks ask.'],i:[['1. Company valuation','Valuation = Investment ÷ Equity %. Example: $100,000 for 10% = $1,000,000 post-money valuation.','✎'],['2. Gross profit','Revenue − COGS','✎'],['3. Gross profit margin','(Gross Profit ÷ Revenue) × 100','✎'],['4. Net profit','Revenue − Total Expenses','✎'],['5. Customer acquisition cost','CAC = Marketing Costs ÷ New Customers','✎'],['6. Return on investment','ROI = (Net Return ÷ Investment) × 100','✎']]},
+{t:'11. Useful resources',l:[['Seen In Tank – Shark Tank Deal Terms Glossary','https://www.seenintank.com/learn/shark-tank-glossary','Detailed investment and negotiation terminology.'],['89 Most Common Terms Used in Shark Tank','https://sharktankaudits.com/terms-used-in-shark-tank/','A broad vocabulary reference.'],['Sony Pictures – 21 Startup Terms You Need to Know, Part 2','https://www.youtube.com/watch?v=USDvo_sFmsw','Video explaining financial and startup vocabulary.'],['Shark Tank Dictionary PDF','https://d4commerce.com/wp-content/uploads/2024/03/Shark-tank-dictionary.pdf','A downloadable educational dictionary.']]},
+{t:'12. Learn to speak like a Shark',q:['Don’t just memorize the words. Learn to understand a business pitch from beginning to end.','Example, an entrepreneur presenting a skincare company: “I’m seeking $150,000 for 15% equity. We’ve generated $500,000 in annual revenue, with a 65% gross margin. Our customer acquisition cost is $12, and our average order value is $45. We’re currently profitable and looking to scale our distribution.”','If you understand every term in this paragraph, you’re already developing a strong foundation in business English.','One important distinction: this is a comprehensive learning glossary of terms commonly used in Shark Tank-style pitches and negotiations, not a verified transcript of every word ever spoken across all seasons and international versions.']}]},
+{k:'subs',e:'🔁',l:'Subscriptions',h:'Subscriptions',tool:'subs',g:[]},
+{k:'exp',e:'💸',l:'Expenses',h:'Expenses by Category',tool:'exp',g:[]},
+{k:'ast',e:'🏦',l:'Assets',h:'Assets & Net Worth',tool:'ast',g:[]},
+{k:'cf',e:'📊',l:'Cash flow',h:'Cash Flow',tool:'cf',g:[]},
+{k:'library',e:'🗂',l:'Library folders',h:'Your Financial Learning Library',g:[
+{t:'Create folders like',i:['💰 Money Mindset','📊 Budgeting','🏦 Banking Basics','💳 Credit & Loans','📈 Investing Fundamentals','💼 Career & Salary','🧾 Freelancing & Contracts','🏢 Business Basics','📚 Accounting Fundamentals','🧮 Taxes','🛡 Insurance','📱 Digital Finance','🛍 Smart Shopping','🔒 Wealth Protection','📖 Behavioral Economics & Money Psychology']},
+{t:'What comes next',q:['The next section naturally builds on this: Communication, Charisma, Networking, and Executive Presence—how successful, respected people speak, listen, negotiate, handle conflict, make first impressions, and build strong professional relationships.']}]}
+];
+let SUB=-1,S={},cur=location.hash.slice(1),O={};
+try{S=JSON.parse(localStorage.getItem('moneylib')||'{}')}catch(e){}
+const sv=()=>{try{localStorage.setItem('moneylib',JSON.stringify(S))}catch(e){}};
+const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const id=(t,g,i)=>t.k+'.'+g+'.'+i;
+const cnt=t=>{let n=0,d=0;t.g.forEach((g,gi)=>(g.i||[]).forEach((x,i)=>{if(H(x))return;n++;if(S[id(t,gi,i)])d++}));return[d,n]};
+let KEEP=0;const keep=()=>{KEEP=1;show(cur,SUB);KEEP=0};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let D={cur:'EGP',m:today().slice(0,7),subs:[],exp:[],inc:[],ast:[]};
+try{Object.assign(D,JSON.parse(localStorage.getItem('moneylib2')||'{}'))}catch(e){}
+const sd=()=>{try{localStorage.setItem('moneylib2',JSON.stringify(D))}catch(e){}};
+const CAT=['Housing / rent','Food & groceries','Transport','Bills & utilities','Health','Education','Shopping','Entertainment','Subscriptions','Debt & installments','Family & gifts','Travel','Savings & investing','Other'];
+const AT=['Cash','Savings account','Gold','Investments','Real estate','Car','Business','Other'],LT=['Loan','Credit card','Installments','Other'];
+const f=n=>(+n||0).toLocaleString(undefined,{maximumFractionDigits:2})+' '+D.cur;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const opt=a=>a.map(x=>`<option>${E(x)}</option>`).join('');
+const card=(t,b)=>`<details class='card' open><summary>${t}</summary>${b}</details>`;
+const tile=(a,b,c)=>`<div class='tile'><small>${a}</small><b class='${c||''}'>${b}</b></div>`;
+const fld=(k,l,t,v,c)=>`<label class='fl ${c||''}'>${l}<input data-f='${k}' type='${t}' ${t=='number'?"inputmode='decimal' step='any' min='0'":''} value='${v||''}'></label>`;
+const curF=()=>`<label class='fl w'>Currency<input data-cur value='${E(D.cur)}' maxlength='6'></label><div class='r2 w'>Entries are saved in this browser only.</div>`;
+const mon=()=>`<label class='fl w'>Month<input type='month' data-m value='${D.m}'></label>`;
+const dd=()=>D.m==today().slice(0,7)?today():D.m+'-01';
+const del=(k,id)=>`<button class='x' data-del='${k}' data-id='${id}' aria-label='Delete'>✕</button>`;
+const cbars=(en,tot)=>en.sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class='cb'><div class='it2'><span>${E(k)}</span><span>${f(v)} · ${tot?Math.round(v/tot*100):0}%</span></div><div class='bar'><i style='width:${tot?v/tot*100:0}%'></i></div></div>`).join('');
+const none=t=>`<div class='q'>${t}</div>`;
+const sumBy=(a,fn)=>{const o={};a.forEach(x=>{const k=fn(x);o[k]=(o[k]||0)+x.a});return Object.entries(o)};
+const fm=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+const nextDue=s=>{const t0=new Date(today()+'T00:00:00');let d=new Date(s.d+'T00:00:00'),i=0;while(d<t0&&i<600){if(s.c=='year')d.setFullYear(d.getFullYear()+1);else d.setMonth(d.getMonth()+1);i++}return d};
+const QZ=[['What does revenue mean?',['Money a company earns from its activities','Money a company owes','Money spent on salaries'],0],['What is a shareholder?',['An employee','A person who owns company shares','A customer'],1],['What does break even mean?',['Making a huge profit','Experiencing a loss','Having equal revenue and total costs'],2],['What is liquidity?',['Ability to meet short-term financial obligations','Total company revenue','Employee productivity'],0],['What does depreciation mean?',['Increasing revenue','Allocating the cost of a tangible asset over its useful life','Paying employee salaries'],1]];
+let QA={},QR=0;
+const quiz=()=>`<div class='r2'>Business & Accounting Quiz · ${Object.keys(QA).length}/5 answered</div>`+QZ.map((q,i)=>`<div class='q'><div>${i+1}. ${E(q[0])}</div>`+q[1].map((o,j)=>`<label class='qo${QR&&j==q[2]?' ok':''}${QR&&QA[i]==j&&j!=q[2]?' bad':''}'><input type='radio' name='q${i}' data-qa='${i}:${j}' ${QA[i]==j?'checked':''}> ${E(o)}</label>`).join('')+`</div>`).join('')+`<button class='cp' data-check='1'>Check my answers</button>`+(QR?`<div class='q'>Score: ${QZ.filter((q,i)=>QA[i]==q[2]).length}/5</div>`:'');
+const MZ=[['When I receive money, my first instinct is to...',['Spend it immediately','Save some and spend the rest','Plan how to allocate it']],['When someone asks to borrow money, I usually...',['Feel guilty saying no','Agree even if inconvenient','Evaluate whether I can afford it']],['When I see someone with an expensive lifestyle, I...',['Feel pressure to have the same things','Admire it but compare myself','Focus on my own financial priorities']],['When I make a financial mistake, I...',['Feel ashamed','Try to ignore it','Analyze it and learn from it']],['When I think about becoming wealthy, I...',['Feel it’s unrealistic','Think it depends mostly on luck','Think about skills, strategy and consistent decisions']]];
+let MA={},MR=0;
+const mind=()=>`<div class='r2'>${Object.keys(MA).length}/5 answered</div>`+MZ.map((q,i)=>`<div class='q'><div>${i+1}. ${E(q[0])}</div>`+q[1].map((o,j)=>`<label class='qo'><input type='radio' name='m${i}' data-ma='${i}:${j}' ${MA[i]==j?'checked':''}> ${E(o)}</label>`).join('')+`</div>`).join('')+`<button class='cp' data-mcheck='1'>Analyze my money mindset</button>`+(MR?(()=>{const n=Object.values(MA).filter(v=>v==2).length;return`<div class='q'>${n} of 5 answers show a planning, learning and priority-focused mindset. ${n==5?'Keep practicing these habits.':'For the other answers, pick one belief from the lists above to practice this week.'}</div>`})():'');
+const SX=['Netflix','Storytel','Anghami','Flo','Apple TV+','Kindle Unlimited','Audiobooks (Audible)','ChatGPT','Claude','LinkedIn Premium','Spotify','YouTube Premium','Shahid','Disney+','Amazon Prime','Apple Music','iCloud+','Google One','Canva Pro','Microsoft 365','Notion','Duolingo','Telegram Premium','Gym membership'];
+const FX=[['Electricity','Bills & utilities'],['Water','Bills & utilities'],['Natural gas (home)','Bills & utilities'],['Internet','Bills & utilities'],['Mobile phone','Bills & utilities'],['Rent','Housing / rent'],['Building / maintenance fee','Housing / rent'],['Car fuel (gas / petrol)','Transport'],['Car maintenance','Transport'],['Car insurance','Transport'],['Parking / garage','Transport'],['School / course fees','Education'],['Loan installment','Debt & installments'],['Health insurance','Health'],['Gym membership','Health']];
+const SRCH=`<div class='srch'><input id='hq' type='search' placeholder='Search tabs, subtabs and topics...' autocomplete='off' aria-label='Search'><div id='hr'></div></div>`;
+function doSearch(v){const q=v.trim().toLowerCase(),o=document.getElementById('hr');if(!o)return;if(q.length<2){o.innerHTML='';return}
+const R=[];T.forEach(t=>{if(t.k=='start')return;if((t.l+' '+t.h).toLowerCase().includes(q))R.push([t.k,-1,t.e+' '+t.l,'Tab']);t.g.forEach((g,gi)=>{if(g.t.toLowerCase().includes(q))R.push([t.k,gi,g.t,t.e+' '+t.l+' › subtab'])})});
+let n=0;T.forEach(t=>t.g.forEach((g,gi)=>(g.i||[]).forEach(x=>{if(n>=30||H(x))return;const s=Array.isArray(x)?x.join(' '):x;if(s.toLowerCase().includes(q)){R.push([t.k,gi,Array.isArray(x)?x[0]:x,t.l+' › '+g.t]);n++}})));
+o.innerHTML=R.length?R.map(r=>`<button class='go' data-goto='${r[0]}:${r[1]}'><span>${E(r[2])}<em class='r'>${E(r[3])}</em></span></button>`).join(''):'<div class=\'q\'>No results.</div>'}
+const TOOLS={
+subs(){const t0=new Date(today()+'T00:00:00');const L=D.subs.map(s=>{const d=nextDue(s);return{...s,nd:d,days:Math.round((d-t0)/864e5)}}).sort((a,b)=>a.nd-b.nd);const mo=D.subs.reduce((n,s)=>n+(s.c=='year'?s.a/12:s.a),0);
+return card('Add a subscription',`<div class='r2'>Tap an example to fill the name, then enter the fee and renewal date:</div><div class='exs'>${SX.map(x=>`<button data-ex='${x}'>${x}</button>`).join('')}</div><div class='frm'>${fld('n','Name','text','','w')}${fld('a','Fee','number')}<label class='fl'>Billing<select data-f='c'><option value='month'>Monthly</option><option value='year'>Yearly</option></select></label>${fld('d','Next renewal date','date','','w')}${curF()}<button class='cp w' data-add='subs'>＋ Add subscription</button><div class='msg w'></div></div>`)
++card('Your subscriptions',`<div class='sum'>${tile('Per month',f(mo))}${tile('Per year',f(mo*12))}</div>`+(L.length?L.map(s=>`<div class='it'><div><div>${E(s.n)}</div><div class='r2${s.days<=7?' hot':''}'>Renews ${fm(s.nd)} · ${s.days==0?'today':s.days==1?'tomorrow':'in '+s.days+' days'}</div></div><div class='am'>${f(s.a)}<small>/${s.c=='year'?'year':'month'}</small></div>${del('subs',s.id)}</div>`).join(''):none('No subscriptions yet.')))},
+exp(){const L=D.exp.filter(x=>x.d.slice(0,7)==D.m).sort((a,b)=>b.d.localeCompare(a.d)),tot=L.reduce((n,x)=>n+x.a,0),fx=L.filter(x=>x.y=='Fixed').reduce((n,x)=>n+x.a,0);
+return card('Add an expense',`<div class='r2'>Common fixed expenses (tap to fill):</div><div class='exs'>${FX.map((x,i)=>`<button data-fx='${i}'>${x[0]}</button>`).join('')}</div><div class='frm'>${mon()}${fld('n','What was it?','text','','w')}${fld('a','Amount','number')}<label class='fl'>Category<select data-f='k'>${opt(CAT)}</select></label><label class='fl'>Type<select data-f='y'><option>Variable</option><option>Fixed</option></select></label>${fld('d','Date','date',dd())}${curF()}<button class='cp w' data-add='exp'>＋ Add expense</button><div class='msg w'></div></div>`)
++card('Fixed expenses',`<div class='r2'>Copies last month’s fixed expenses into this month.</div><button class='cp' data-rep='1'>↻ Repeat last month’s fixed expenses</button><div class='msg'></div>`)+card('Totals by category',`<div class='sum'>${tile('Total this month',f(tot))}${tile('Fixed',f(fx))}${tile('Variable',f(tot-fx))}${tile('Entries',L.length)}</div>`+(L.length?cbars(sumBy(L,x=>x.k),tot):none('No expenses in this month yet.')))
++card('Expenses list',L.length?L.map(x=>`<div class='it'><div><div>${E(x.n)}</div><div class='r2'>${E(x.k)} · ${x.y||'Variable'} · ${x.d}</div></div><div class='am'>${f(x.a)}</div>${del('exp',x.id)}</div>`).join(''):none('Nothing to show.'))},
+ast(){const A=D.ast.filter(x=>x.t[0]=='a'),Li=D.ast.filter(x=>x.t[0]=='l'),sa=A.reduce((n,x)=>n+x.a,0),sl=Li.reduce((n,x)=>n+x.a,0),nw=sa-sl;
+return card('Add an asset or liability',`<div class='frm'>${fld('n','Name','text','','w')}${fld('a','Value','number')}<label class='fl'>Type<select data-f='t'><optgroup label='Assets'>${AT.map(x=>`<option value='a:${x}'>${x}</option>`).join('')}</optgroup><optgroup label='Liabilities (what you owe)'>${LT.map(x=>`<option value='l:${x}'>${x}</option>`).join('')}</optgroup></select></label>${curF()}<button class='cp w' data-add='ast'>＋ Add</button><div class='msg w'></div></div>`)
++card('Net worth',`<div class='sum'>${tile('Total assets',f(sa))}${tile('Total liabilities',f(sl))}${tile('Net worth',f(nw),nw<0?'neg':'')}</div>`)
++card('Assets by type',A.length?cbars(sumBy(A,x=>x.t.slice(2)),sa):none('No assets yet.'))
++card('Liabilities by type',Li.length?cbars(sumBy(Li,x=>x.t.slice(2)),sl):none('No liabilities yet.'))
++card('All entries',D.ast.length?D.ast.map(x=>`<div class='it'><div><div>${E(x.n)}</div><div class='r2'>${x.t[0]=='a'?'Asset':'Liability'} · ${x.t.slice(2)}</div></div><div class='am'>${f(x.a)}</div>${del('ast',x.id)}</div>`).join(''):none('Nothing to show.'))},
+cf(){const sm=(a,m)=>a.filter(x=>x.d.slice(0,7)==m).reduce((n,x)=>n+x.a,0);const ms=[...Array(6)].map((_,i)=>{const d=new Date(D.m+'-01T00:00:00');d.setMonth(d.getMonth()-5+i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')});const lb=m=>new Date(m+'-01T00:00:00').toLocaleDateString(undefined,{month:'short',year:'numeric'});
+const inc=sm(D.inc,D.m),ex=sm(D.exp,D.m),net=inc-ex,L=D.inc.filter(x=>x.d.slice(0,7)==D.m).sort((a,b)=>b.d.localeCompare(a.d));
+return card('Add income',`<div class='frm'>${mon()}${fld('n','Source (salary, client, ...)','text','','w')}${fld('a','Amount','number')}${fld('d','Date','date',dd())}${curF()}<button class='cp w' data-add='inc'>＋ Add income</button><div class='msg w'></div></div>`)
++card('Cash flow this month',`<div class='sum'>${tile('Income in',f(inc))}${tile('Expenses out',f(ex))}${tile('Net cash flow',f(net),net<0?'neg':'')}${tile('Savings rate',inc?Math.round(net/inc*100)+'%':'-',net<0?'neg':'')}</div><div class='r2'>Expenses come from your Expenses tab.</div>`)
++card('Last 6 months',ms.map(m=>{const i=sm(D.inc,m),e=sm(D.exp,m);return`<div class='it'><div>${lb(m)}</div><div class='am'><div>${f(i)} in</div><div class='r2'>${f(e)} out</div></div><div class='am'><b class='${i-e<0?'neg':''}' style='${i-e<0?'color:#f0a89a':'color:#e8cd8f'}'>${f(i-e)}</b></div></div>`}).join(''))
++card('Income list',L.length?L.map(x=>`<div class='it'><div><div>${E(x.n)}</div><div class='r2'>${x.d}</div></div><div class='am'>${f(x.a)}</div>${del('inc',x.id)}</div>`).join(''):none('No income in this month yet.'))}
+};
+function toolAdd(b){const w=b.closest('.frm'),v={};w.querySelectorAll('[data-f]').forEach(i=>v[i.dataset.f]=i.value.trim());const k=b.dataset.add,a=parseFloat(v.a),m=w.querySelector('.msg');
+if(!v.n||isNaN(a)||a<0){m.textContent='Please enter a name and an amount.';return}
+const r={id:uid(),n:v.n,a};
+if(k=='subs'){if(!v.d){m.textContent='Please choose the next renewal date.';return}r.c=v.c;r.d=v.d}
+if(k=='exp'){r.k=v.k;r.y=v.y;r.d=v.d||today()}
+if(k=='inc'){r.d=v.d||today()}
+if(k=='ast'){r.t=v.t}
+D[k].push(r);sd();keep()}
+function nav(){const N=document.getElementById('nav');N.innerHTML=T.map(t=>{const[d,n]=cnt(t);return`<button data-k="${t.k}" class="${t.k==cur?'on':''}">${t.e} ${E(t.l)}${n?`<small>${d}/${n}</small>`:''}</button>`}).join('');N.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};}
+function show(k,s){if(!T.find(t=>t.k==k))k='start';cur=k;SUB=s==null?-1:s;try{history.replaceState(null,'','#'+k)}catch(e){}
+const t=T.find(x=>x.k==k);let h=`<div class="hero">${E(t.h)}</div>`+(t.k=='start'?SRCH:'')+(()=>{const c=cnt(t);return c[1]?`<div class="q">Finished: <b class="pc">${Math.round(c[0]/c[1]*100)}%</b> · ${c[0]} of ${c[1]}<div class="bar"><i style="width:${c[0]/c[1]*100}%"></i></div></div>`:''})()+(t.g.length>1?`<div class="subs">${['All',...t.g.map((g,gi)=>g.t+(g.i&&g.i.length?' '+g.i.filter((x,ii)=>!H(x)&&S[id(t,gi,ii)]).length+'/'+g.i.filter(x=>!H(x)).length:''))].map((x,i)=>`<button data-sub="${i-1}" class="${i-1==SUB?'on':''}">${E(x)}</button>`).join('')}</div>`:'');
+if(t.tool)h+=TOOLS[t.tool]();t.g.forEach((g,gi)=>{if(SUB>=0&&gi!=SUB)return;h+=`<details class="card" open><summary>${E(g.t)}</summary>`;
+if(g.prog){let d=0,n=0;T.forEach(x=>{const c=cnt(x);d+=c[0];n+=c[1]});h+=`<div class="q">Overall progress: <b class="pc">${n?Math.round(d/n*100):0}%</b> · ${d} of ${n} topics finished<div class="bar"><i style="width:${n?d/n*100:0}%"></i></div></div>`}
+if(g.go)h+=T.filter(x=>x.k!='start').map(x=>`<button class="go" data-go="${x.k}"><span>${x.e} ${E(x.h)}</span>${(()=>{const c=cnt(x);return c[1]?`<b class="pc">${c[0]}/${c[1]} · ${Math.round(c[0]/c[1]*100)}%</b>`:''})()}</button>`).join('');
+const Q=x=>`<div class="q">${E(x)}</div>`;
+if(g.q)h+=g.q.map(Q).join('');
+if(g.n)h+=Q(g.n);if(g.quiz)h+=quiz();if(g.mind)h+=mind();if(g.l)h+=g.l.map(x=>`<a class='go' target='_blank' rel='noopener' href='${x[1]}'><span>${E(x[0])}<em class='r'>${E(x[2])}</em></span></a>`).join('');
+if(g.i)h+=g.i.map((x,i)=>{if(H(x))return Q(x.slice(1).trim());const q=encodeURIComponent((Array.isArray(x)?x[0]:x).replace(/\([^)]*\)/g,'').trim()+(g.sq!=null?g.sq:' explained'));return`<div class="row"><label><input type="checkbox" data-id="${id(t,gi,i)}" ${S[id(t,gi,i)]?'checked':''}><span>${Array.isArray(x)?E(x[0])+(x[1]?'<em class="r">'+(x[2]||'→')+' '+E(x[1])+'</em>':'')+(x[3]?'<em class="r ar" dir="rtl">'+E(x[3])+'</em>':''):E(x)}</span></label><a class="b s" target="_blank" rel="noopener" aria-label="Search" href="https://www.google.com/search?q=${q}">🔍</a><a class="b p" target="_blank" rel="noopener" aria-label="Watch videos" href="https://www.youtube.com/results?search_query=${q}">▶</a></div>`}).join('');
+if(g.copy)h+=`<button class="cp" data-copy="${gi}">📋 Copy my exercise</button>`;
+if(g.a)h+=g.a.map(Q).join('');
+h+='</details>'});
+const[d,n]=cnt(t);if(n)h+=`<button class="rs" data-reset="1">Clear checks on this tab</button>`;
+document.getElementById('main').innerHTML=h;nav();document.getElementById('home').style.display=(cur=='start'&&SUB<0)?'none':'grid';document.documentElement.style.setProperty('--nh',document.getElementById('nav').offsetHeight+'px');const sb=document.querySelector('.subs button.on');if(sb)sb.scrollIntoView({inline:'center',block:'nearest'});
+const a=document.querySelector('nav button.on');if(a)a.scrollIntoView({inline:'center',block:'nearest'});if(!KEEP)window.scrollTo({top:document.getElementById('nav').offsetTop,behavior:'auto'})}
+document.getElementById('main').addEventListener('click',e=>{const gt=e.target.closest('[data-goto]');if(gt){const p=gt.dataset.goto.split(':');show(p[0],+p[1]);return}const exb=e.target.closest('[data-ex]');if(exb){const n=document.querySelector("[data-f='n']"),a=document.querySelector("[data-f='a']");if(n)n.value=exb.dataset.ex;if(a)a.focus();return}const fxb=e.target.closest('[data-fx]');if(fxb){const x=FX[+fxb.dataset.fx],q=s=>document.querySelector("[data-f='"+s+"']");q('n').value=x[0];q('k').value=x[1];q('y').value='Fixed';q('a').focus();return}const rp=e.target.closest('[data-rep]');if(rp){const d0=new Date(D.m+'-01T00:00:00');d0.setMonth(d0.getMonth()-1);const pm=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0'),last=new Date(+D.m.slice(0,4),+D.m.slice(5,7),0).getDate(),have=D.exp.filter(x=>x.y=='Fixed'&&x.d.slice(0,7)==D.m).map(x=>x.n+'|'+x.k);let c=0;D.exp.filter(x=>x.y=='Fixed'&&x.d.slice(0,7)==pm).forEach(x=>{if(have.includes(x.n+'|'+x.k))return;D.exp.push({id:uid(),n:x.n,a:x.a,k:x.k,y:'Fixed',d:D.m+'-'+String(Math.min(+x.d.slice(8,10),last)).padStart(2,'0')});c++});if(!c){rp.nextElementSibling.textContent='Nothing to copy: no fixed expenses last month, or they are already added.';return}sd();keep();return}const mk=e.target.closest('[data-mcheck]');if(mk){MR=1;keep();return}const ck=e.target.closest('[data-check]');if(ck){QR=1;keep();return}const ad=e.target.closest('[data-add]');if(ad){toolAdd(ad);return}const dl=e.target.closest('[data-del]');if(dl){D[dl.dataset.del]=D[dl.dataset.del].filter(x=>x.id!=dl.dataset.id);sd();keep();return}const c=e.target.closest('[data-copy]');if(c){const g=T.find(x=>x.k==cur).g[+c.dataset.copy];const tx=g.i.map(x=>x[0]+'\n'+x[1]).join('\n\n');(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>{c.textContent='✓ Copied'},()=>{c.textContent='Copy is not available here'});return}const u=e.target.closest('[data-sub]');if(u){show(cur,+u.dataset.sub);return}const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);if(e.target.dataset.reset){const t=T.find(x=>x.k==cur);Object.keys(S).forEach(k=>{if(k.startsWith(t.k+'.'))delete S[k]});sv();show(cur)}});
+document.getElementById('main').addEventListener('change',e=>{if(e.target.dataset.ma){const p=e.target.dataset.ma.split(':');MA[p[0]]=+p[1];MR=0;keep();return}if(e.target.dataset.qa){const p=e.target.dataset.qa.split(':');QA[p[0]]=+p[1];QR=0;keep();return}if(e.target.dataset.m!==undefined){D.m=e.target.value||D.m;sd();keep();return}if('cur' in e.target.dataset){D.cur=e.target.value.trim()||'EGP';sd();keep();return}const i=e.target.dataset.id;if(!i)return;if(e.target.checked)S[i]=1;else delete S[i];sv();nav()});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.getElementById('main').addEventListener('input',e=>{if(e.target.id=='hq')doSearch(e.target.value)});
+document.getElementById('home').onclick=()=>show('start');const bgE=document.querySelector('.bg');addEventListener('scroll',()=>{bgE.style.opacity=Math.max(0,1-scrollY/(innerHeight*.75))},{passive:true});
+show(cur||'start');
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
